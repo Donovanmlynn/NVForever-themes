@@ -1,0 +1,43 @@
+name: frontier-tan-check
+# Throwaway, on this fork only: runs the launcher's own tests and takes real pictures of the
+# Frontier Tan style. Not part of the pull request; both check/ branches go afterwards.
+on:
+  push:
+    branches: ["check/frontier-tan"]
+permissions:
+  contents: read
+jobs:
+  launcher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write # the results go to a branch of this fork
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: "1.101.0"
+          components: clippy
+      - name: Linux libraries
+        run: |
+          bash .github/scripts/linux-libs.sh
+          sudo apt-get install -y xvfb xdotool imagemagick libgl1-mesa-dri libegl1 libxkbcommon-x11-0
+      - name: Launcher tests and clippy
+        run: .github/frontier-check.sh checks
+      - name: Real pictures
+        run: .github/frontier-check.sh pictures
+      - name: Keep the results on a branch of this fork
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          mkdir -p out && cd out && echo "commit $SHA" >> summary.txt
+          git init -q -b results && git add -A
+          git -c user.name=frontier-check -c user.email=frontier-check@users.noreply.github.com commit -q -m "Results of the check run (throwaway)"
+          git push -q -f "https://x-access-token:$TOKEN@github.com/$REPO" results:refs/heads/check/frontier-tan-results
+      - name: Verdict
+        run: .github/frontier-check.sh verdict
