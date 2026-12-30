@@ -95,6 +95,7 @@ jobs:
             ':(exclude)crates/nvf-launcher/skins/atomic/icon_code_mods_open.webp' \
             ':(exclude)crates/nvf-launcher/skins/atomic/icon_coop.webp' \
             ':(exclude)crates/nvf-launcher/skins/atomic/icon_coop_open.webp' \
+            ':(exclude)crates/nvf-launcher/skins/atomic/icon_folder.webp' \
             ':(exclude)crates/nvf-launcher/skins/atomic/icon_game.webp' \
             ':(exclude)crates/nvf-launcher/skins/atomic/icon_game_open.webp' \
             ':(exclude)crates/nvf-launcher/skins/atomic/icon_github.webp' \
@@ -132,6 +133,7 @@ jobs:
             ':(exclude)crates/nvf-launcher/skins/dusk/icon_code_mods_open.webp' \
             ':(exclude)crates/nvf-launcher/skins/dusk/icon_coop.webp' \
             ':(exclude)crates/nvf-launcher/skins/dusk/icon_coop_open.webp' \
+            ':(exclude)crates/nvf-launcher/skins/dusk/icon_folder.webp' \
             ':(exclude)crates/nvf-launcher/skins/dusk/icon_game.webp' \
             ':(exclude)crates/nvf-launcher/skins/dusk/icon_game_open.webp' \
             ':(exclude)crates/nvf-launcher/skins/dusk/icon_github.webp' \
@@ -167,6 +169,7 @@ jobs:
             ':(exclude)crates/nvf-launcher/skins/riveted/icon_benchmark.webp' \
             ':(exclude)crates/nvf-launcher/skins/riveted/icon_code_mods.webp' \
             ':(exclude)crates/nvf-launcher/skins/riveted/icon_coop.webp' \
+            ':(exclude)crates/nvf-launcher/skins/riveted/icon_folder.webp' \
             ':(exclude)crates/nvf-launcher/skins/riveted/icon_game.webp' \
             ':(exclude)crates/nvf-launcher/skins/riveted/icon_github.webp' \
             ':(exclude)crates/nvf-launcher/skins/riveted/icon_home.webp' \

@@ -14,6 +14,7 @@ use crate::system_dialog;
 use crate::theme;
 use crate::tools::{self, Tool};
 use crate::update::{self, Msg, Phase, Place};
+use crate::window_frame;
 
 mod mods_warning;
 mod parts;
@@ -2215,6 +2216,10 @@ impl eframe::App for App {
         }
     }
 
+    fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+        window_frame::let_go(ctx, raw_input);
+    }
+
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let title = match &self.profile_pick {
             Some(name) if self.page == Page::Mods => format!("NVForever Launcher — {name}"),
@@ -2373,6 +2378,7 @@ impl eframe::App for App {
                     }
                 })
             });
+        window_frame::edges(ui);
         if !pending || self.warning.waiting_for(mods_warning::Dialog::Separator) {
             self.separator_window(ctx);
         }
@@ -2513,40 +2519,27 @@ impl App {
         let panel = if let Some(m) = &sizes { panel.exact_size(m.top_bar_height) } else { panel };
         let margin = if styled { Margin::symmetric(12, 3) } else { Margin::symmetric(12, 6) };
         skin_paint::bar(root, "top_bar", panel, margin, true, |ui| {
+            window_frame::grip(ui);
             skin_paint::row(ui, styled, |ui| {
                 ui.add(egui::Image::from_bytes("bytes://nvf-logo.png", LOGO).fit_to_exact_size(Vec2::splat(if styled { 42.0 } else { 36.0 })));
                 let title = |ui: &mut egui::Ui| {
                     let p = theme::p();
                     let name = skin_paint::words(ui, "top_bar", p.panel, p.accent_text, p.text, |ui, ink| ui.label(RichText::new("NVForever").font(crate::fonts::heading(ui, 22.0)).color(ink)));
                     skin_paint::title_ornament(ui, name.rect);
-                };
-                let mut picker = |ui: &mut egui::Ui| {
-                    let p = theme::p();
                     skin_paint::words(ui, "top_bar", p.panel, p.weak, p.text, |ui, ink| ui.label(RichText::new("Launcher").small().color(ink)));
-                    self.theme_picker(ui);
                 };
                 if styled {
                     skin_paint::column(ui, true, |ui| {
                         ui.spacing_mut().item_spacing.y = 0.0;
-                        // The box as high as the row, so that the word before it stands in its middle.
-                        ui.spacing_mut().interact_size.y = 24.0;
-                        ui.spacing_mut().button_padding.y = 2.0;
                         title(ui);
-                        ui.horizontal(picker);
                     });
                 } else {
-                    ui.horizontal(|ui| {
-                        title(ui);
-                        picker(ui);
-                    });
+                    title(ui);
                 }
                 let left = ui.min_rect().right().max(skin_paint::title_end(ui));
                 let buttons = ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    if let Some(h) = &self.home {
-                        if ui.add(theme::button(theme::Kind::Regular, "Open folder").small()).on_hover_text("Open NVForever's folder (settings, saves, logs)").clicked() {
-                            launch::open_folder(&h.root);
-                        }
-                    }
+                    window_frame::buttons(ui);
+                    self.theme_picker(ui);
                     if let Some(l) = &self.latest {
                         let b = gold_button(&format!("Update to {}", shown_version(&l.version)), true);
                         if ui.add(b).on_hover_text(format!("{} is out (this is {})", shown_version(&l.version), shown_version(version()))).clicked() {
@@ -2554,6 +2547,7 @@ impl App {
                         }
                     }
                 });
+                window_frame::keep(ui, buttons.response.rect);
                 let right = buttons.response.rect.left();
                 // The countdown (styled readout or plain pill) stands between the title and the buttons, so it waits for both.
                 top_bar_middle(ui, left, right, |ui, room| self.countdown(ui, room));
@@ -2744,11 +2738,16 @@ impl App {
                     NavLink::Website => (false, news::SITE),
                     NavLink::GitHub => (false, REPO),
                     NavLink::Introduction => (self.intro.is_some(), "What NVForever adds and where to find it"),
+                    NavLink::Folder => (false, "Open NVForever's folder (settings, saves, logs)"),
                 };
                 if nav_button(ui, name, on).on_hover_text(hover).clicked() {
                     match link {
                         NavLink::Website | NavLink::GitHub => launch::open_url(hover),
                         NavLink::Introduction => self.open_intro(),
+                        NavLink::Folder => match &self.home {
+                            Some(h) => launch::open_folder(&h.root),
+                            None => self.message = Some(("No home folder could be found for this user.".into(), true)),
+                        },
                     }
                 }
             }
@@ -12629,9 +12628,11 @@ enum NavLink {
     Website,
     GitHub,
     Introduction,
+    /// NVForever's own folder, in the system's file manager.
+    Folder,
 }
 
-const NAV_LINKS: [(NavLink, &str); 3] = [(NavLink::Website, "WEBSITE"), (NavLink::GitHub, "GITHUB"), (NavLink::Introduction, "INTRODUCTION")];
+const NAV_LINKS: [(NavLink, &str); 4] = [(NavLink::Website, "WEBSITE"), (NavLink::GitHub, "GITHUB"), (NavLink::Introduction, "INTRODUCTION"), (NavLink::Folder, "OPEN FOLDER")];
 
 /// The key of a side bar button's picture in a style (`skin_geometry::ICON_KEYS`). One without a key is
 /// drawn like the others, without a picture.
@@ -12647,6 +12648,7 @@ fn nav_icon(name: &str) -> Option<&'static str> {
         "WEBSITE" => "website",
         "GITHUB" => "github",
         "INTRODUCTION" => "introduction",
+        "OPEN FOLDER" => "folder",
         _ => return None,
     })
 }
@@ -12670,6 +12672,20 @@ mod nav_tests {
         let mut all = ICON_KEYS.to_vec();
         all.sort_unstable();
         assert_eq!(keys, all);
+    }
+
+    #[test]
+    fn every_entry_is_in_sight_in_the_smallest_window() {
+        use crate::skin::{self, tests as skins};
+        const SMALLEST: Vec2 = Vec2::new(900.0, 560.0);
+        let need = (nav_pages().len() + NAV_LINKS.len()) as f32 * (NAV_BUTTON + 2.0) + NAV_LINE;
+        for style in skin::STYLES {
+            let m = skins::load(skin::STYLES, style.id).0.worn().expect("it loads").metrics.fit(SMALLEST);
+            let room = SMALLEST.y - m.top_bar_height - m.bottom_bar_height - 2.0 * m.side_bar_margin;
+            assert!(need <= room, "{}: {need} in {room}", style.id);
+        }
+        // Without a style: under a top bar of 50 and with a margin of 10.
+        assert!(need <= SMALLEST.y - 50.0 - skin_paint::BAR_DEFAULT - 20.0);
     }
 
     /// A page that is added before a style has a picture for it.

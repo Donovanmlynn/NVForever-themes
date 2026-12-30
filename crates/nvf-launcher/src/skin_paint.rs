@@ -1866,7 +1866,7 @@ pub(crate) mod tests {
         for key in ["heading_ornament", "section_ornament"] {
             assert!(w.art(key).unwrap().around, "{key}: the neon goes round its words");
         }
-        // Words end before the plate of "Open folder" and before the strip's end.
+        // Words end before the plate of the window's buttons and before the strip's end.
         for key in ["top_bar", "bottom_bar_strip"] {
             assert!(w.art(key).unwrap().cut.text.right > 0, "{key}");
         }

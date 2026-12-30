@@ -39,7 +39,9 @@ fn main() -> eframe::Result {
         // class, so the window groups under the menu entry (docs/design/linux-appimage.md).
         .with_app_id("io.github.lootjunkieazza.NVForever")
         .with_inner_size([1180.0, 760.0])
-        .with_min_inner_size([900.0, 560.0]);
+        .with_min_inner_size([900.0, 560.0])
+        // The launcher draws the title bar and the border itself (src/window_frame.rs).
+        .with_decorations(!nvf_launcher::OWN_FRAME);
 
     // NVForever's own icon. A theme's (#7134) replaces it once the picture loader has read it
     // (src/app/parts.rs `window_icon`), so no picture file can keep the launcher from opening.

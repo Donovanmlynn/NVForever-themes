@@ -5,8 +5,8 @@ itself: its menus keep their own colours.
 
 ## The built-in themes
 
-[design: `docs/design/launcher-themes.md`, #6749] The theme dropdown sits under the **NVForever**
-title at the top left of the launcher, beside **Launcher**. It offers:
+[design: `docs/design/launcher-themes.md`, #6749] The theme dropdown sits at the top right
+of the launcher, beside the window's buttons. It offers:
 
 - **Classic**: gold on dark blue, the default.
 - **Mojave amber** and **Phosphor green**: square corners, capital headings, a soft glow and
@@ -128,10 +128,10 @@ or a path and **Use**).
 - The red and gold buttons, dropdowns, menus and dialogs keep their own look.
 - The label sits on a plate in the button's colour, only as solid as it needs to be to stay
   readable (4.5:1). On a picture that is easy to read on, there is no plate.
-- **Window icon** replaces the launcher's icon, in the title bar and the taskbar, while the theme
-  is in use. The launcher opens with the NVForever icon and shows yours as soon as it has loaded.
-  Without one the NVForever icon is back. Some Linux desktops (Wayland ones) do not let
-  a program set its window icon; there it stays NVForever's. The logo in the top bar does not change.
+- **Window icon** replaces the launcher's icon in the taskbar while the theme is in use. The
+  launcher opens with the NVForever icon and shows yours as soon as it has loaded. Without one the
+  NVForever icon is back. Some Linux desktops (Wayland ones) do not let a program set its window
+  icon; there it stays NVForever's. The logo in the top bar does not change.
 - **Show** draws the pictures across the launcher while you edit; **Save & Apply** copies them into
   the theme's folder (`button-play.png`, `button-play-hover.png`, `icon.png` and so on).
   **Remove** takes one off (removing a button's own picture takes its hover and pressed pictures

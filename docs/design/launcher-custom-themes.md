@@ -388,7 +388,7 @@ number, recorded in `NVForever.ini` (`[Launcher] ThemeUpdateSeen=<folder>@<forma
   - Buttons `main_button`, `button`, `page_button`, each with `normal` and, where the style has them, `hovered`,
     `pressed`, `disabled` and `selected`.
   - `icons.<key>`: `home`, `settings`, `mods`, `code_mods`, `game`, `coop`, `benchmark`, `website`, `github`,
-    `introduction`; `selected` inside one is the icon of the open page.
+    `introduction`, `folder`; `selected` inside one is the icon of the open page.
   - A picture is `{ file, insets, text, edge, density, … }`; only `file` is needed. `insets` (`[left, top, right, bottom]`, pixels) say
     where it is cut in nine, `text` how far in the words stand on it, `face` how wide its rim is
     (on a button what a backing covers, on `content_frame` where the page's screen begins; without it `text`),
@@ -415,8 +415,7 @@ number, recorded in `NVForever.ini` (`[Launcher] ThemeUpdateSeen=<folder>@<forma
   and all. Lamps and neon shine in their own colours in every theme: Atomic Radio's tubes (`top_bar_centre`) and
   Desert Dusk's bulbs and neon (`top_bar`, `top_bar_centre`, `bottom_bar_strip`) say `keep`.
 - **Sizes (`metrics`, in points):** `top_bar_height`, `content_margin`, `card_margin`, `side_bar_margin`,
-  `bottom_bar_height` (the default height: the player's own wins), `bottom_bar_padding`, `warning_padding` and
-  `theme_box_end` (where the place for the theme dropdown ends in the top bar's picture, if it has one). In a
+  `bottom_bar_height` (the default height: the player's own wins), `bottom_bar_padding` and `warning_padding`. In a
   small window the top bar shrinks down to 60, the page's margin to 8 and the bottom bar to 48, until the page
   keeps 500 x 300.
 - **Drawing (`src/skin_geometry.rs`, `src/skin_paint.rs`, `src/button_look.rs`):** pieces meet on whole screen

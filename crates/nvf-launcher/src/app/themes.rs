@@ -198,7 +198,7 @@ impl App {
         self.resolve_theme();
     }
 
-    /// The theme dropdown under the title: the built-ins, the player's themes, the styles,
+    /// The theme dropdown beside the window's buttons: the built-ins, the player's themes, the styles,
     /// the scanlines switch, Customise… and Edit…, with the way back beside it while a custom
     /// theme is in use. Drawn in the built-in's colours whenever the colours on screen fail the
     /// table: a saved theme or the editor's Show preview.
@@ -218,13 +218,16 @@ impl App {
                 });
             }
             None => {
-                skin_paint::fields(ui, "top_bar");
-                self.theme_picker_inner(ui);
+                ui.scope(|ui| {
+                    skin_paint::fields(ui, "top_bar");
+                    self.theme_picker_inner(ui);
+                });
             }
         }
     }
 
     fn theme_picker_inner(&mut self, ui: &mut egui::Ui) {
+        beside_the_buttons(ui);
         let editing = self.themes.editor.is_some();
         let current = self.custom_in_use().map(|c| (c.name.clone(), c.based_on));
         let shown = match &current {
@@ -247,10 +250,7 @@ impl App {
             hover = format!("{hover}\n{n}");
         }
         let view = Dropdown { styles: STYLES, style: self.style_named(), trouble: self.skins.trouble(), editing, in_use: &in_use, customs: &customs, editable: current.as_ref().map(|(name, based_on)| (name.as_str(), builtin(based_on))) };
-        // As wide as the place a style's bar has for it.
-        let end = skin_paint::metrics(ui).map_or(0.0, |m| ui.clip_rect().left() + m.theme_box_end);
-        let width = (end - ui.cursor().left()).max(130.0);
-        let combo = theme_box(&shown, width).show_ui(ui, |ui| dropdown(ui, &view, &mut lines));
+        let combo = theme_box(&shown).show_ui(ui, |ui| dropdown(ui, &view, &mut lines));
         let open = combo.inner.is_some();
         let picked = combo.inner.unwrap_or_default();
         let mut pick = picked.theme;
@@ -711,10 +711,20 @@ pub(super) struct Picked {
     edit: bool,
 }
 
+/// How wide the theme dropdown's closed box is, unless a name needs more. Desert Dusk's top bar has a frame
+/// for it, right beside the window's buttons.
+const THEME_BOX: f32 = 150.0;
+
+/// Makes the closed box in `ui` as high as the window's buttons.
+pub(super) fn beside_the_buttons(ui: &mut egui::Ui) {
+    ui.spacing_mut().interact_size.y = window_frame::BUTTON.y;
+    ui.spacing_mut().button_padding.y = 2.0;
+}
+
 /// The theme dropdown's closed box. Its list is tall enough for the fixed parts: the themes scroll on
 /// their own, so Scanlines, Customise… and what follows show however many themes there are.
-pub(super) fn theme_box(shown: &str, width: f32) -> egui::ComboBox<'_> {
-    egui::ComboBox::from_id_salt("theme").selected_text(RichText::new(shown).small()).width(width).height(theme::LIST_HEIGHT)
+pub(super) fn theme_box(shown: &str) -> egui::ComboBox<'_> {
+    egui::ComboBox::from_id_salt("theme").selected_text(RichText::new(shown).small()).width(THEME_BOX).height(theme::LIST_HEIGHT)
 }
 
 /// The dropdown's contents: the themes, the styles, the scanlines switch, Customise…, Edit… and the way back to

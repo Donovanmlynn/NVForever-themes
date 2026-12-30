@@ -70,6 +70,8 @@ mod tools;
 #[cfg(feature = "desktop")]
 mod update;
 pub mod watch;
+#[cfg(feature = "desktop")]
+mod window_frame;
 
 #[cfg(feature = "desktop")]
 pub use app::App;
@@ -77,3 +79,5 @@ pub use app::App;
 pub use app::hand_over_to_wanted_channel;
 #[cfg(feature = "desktop")]
 pub use app::default_icon;
+#[cfg(feature = "desktop")]
+pub use window_frame::OWN as OWN_FRAME;

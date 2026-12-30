@@ -7,7 +7,7 @@ use serde::Deserialize;
 
 /// The keys a style's `icons` can have: the launcher's pages and links.
 #[cfg(test)]
-pub const ICON_KEYS: [&str; 10] = ["home", "settings", "mods", "code_mods", "game", "coop", "benchmark", "website", "github", "introduction"];
+pub const ICON_KEYS: [&str; 11] = ["home", "settings", "mods", "code_mods", "game", "coop", "benchmark", "website", "github", "introduction", "folder"];
 
 /// The least size of a page inside its margins, in points.
 pub const MIN_CONTENT_HEIGHT: f32 = 300.0;
@@ -124,14 +124,11 @@ pub struct Metrics {
     pub bottom_bar_height: f32,
     pub bottom_bar_padding: f32,
     pub warning_padding: f32,
-    /// Where the place for the theme's dropdown ends in the top bar's picture, from the bar's left
-    /// end. 0: the picture has none.
-    pub theme_box_end: f32,
 }
 
 impl Default for Metrics {
     fn default() -> Metrics {
-        Metrics { top_bar_height: 60.0, content_margin: 16.0, card_margin: 16.0, side_bar_margin: 12.0, bottom_bar_height: 56.0, bottom_bar_padding: 4.0, warning_padding: 0.0, theme_box_end: 0.0 }
+        Metrics { top_bar_height: 60.0, content_margin: 16.0, card_margin: 16.0, side_bar_margin: 12.0, bottom_bar_height: 56.0, bottom_bar_padding: 4.0, warning_padding: 0.0 }
     }
 }
 
@@ -654,7 +651,7 @@ mod tests {
 
     #[test]
     fn the_introduction_has_an_icon_key() {
-        assert_eq!(ICON_KEYS.len(), 10);
+        assert_eq!(ICON_KEYS.len(), 11);
         assert!(ICON_KEYS.contains(&"introduction"));
     }
 

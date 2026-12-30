@@ -400,7 +400,7 @@ impl ThemeFonts {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::app::themes::{dropdown, theme_box, Dropdown};
+    use crate::app::themes::{beside_the_buttons, dropdown, theme_box, Dropdown};
 
     static TWO: [BuiltIn; 2] = [
         BuiltIn { id: "riveted", name: "Riveted Metal", made_for: "mojave", json: r#"{"format":1,"author":"Certified Unlucky"}"#, pictures: &[], fonts: &[] },
@@ -544,6 +544,32 @@ mod tests {
         }
     }
 
+    /// Laid out from the right end, as in the top bar: the box is as high as the window's buttons, and a long name
+    /// makes it wider away from them.
+    #[test]
+    fn the_closed_box_fits_beside_the_windows_buttons() {
+        for t in theme::THEMES {
+            let [short, long] = theme::scoped(&egui::Context::default(), t.palette, || {
+                let ctx = egui::Context::default();
+                theme::apply(&ctx);
+                ["Classic", "The desert at night, seen from the hills in the west"].map(|name| {
+                    let draw = |ui: &mut egui::Ui| {
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            beside_the_buttons(ui);
+                            theme_box(name).show_ui(ui, |_| ()).response.rect
+                        })
+                        .inner
+                    };
+                    frame(&ctx, Vec::new(), draw).0
+                })
+            });
+            let off = (short.size() - egui::vec2(150.0, window_frame::BUTTON.y)).abs();
+            assert!(off.max_elem() < 0.5, "{}: {short:?}", t.id);
+            assert!((long.right() - short.right()).abs() < 0.5 && (long.height() - short.height()).abs() < 0.5, "{}: {long:?} beside {short:?}", t.id);
+            assert!(long.width() > short.width() + 50.0, "{}: {long:?}", t.id);
+        }
+    }
+
     /// The list opens as tall as what is in it: Edit at its end shows without scrolling.
     #[test]
     fn the_opened_dropdown_shows_its_last_line() {
@@ -555,7 +581,7 @@ mod tests {
                 let view = Dropdown { styles: &THREE, style: None, trouble: None, editing: false, in_use: "custom:1", customs: &customs, editable: Some(("Theme 1", t)) };
                 let draw = |ui: &mut egui::Ui| {
                     let mut lines = theme::Scanlines::Strong;
-                    theme_box("Theme 1", 130.0).show_ui(ui, |ui| dropdown(ui, &view, &mut lines)).response.rect.center()
+                    theme_box("Theme 1").show_ui(ui, |ui| dropdown(ui, &view, &mut lines)).response.rect.center()
                 };
                 let at = frame(&ctx, Vec::new(), draw).0;
                 let press = |pressed| egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };

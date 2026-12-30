@@ -349,6 +349,8 @@ Graphics, the launcher on High performance [design].
   start" ticked it writes `IntroSeen=0`. A test aid that names a page (`NVF_LAUNCHER_PAGE`)
   or a screenshot (`NVF_LAUNCHER_SHOT`) does not get it unless the page is `intro`. The
   words are NVForever's own; a test holds the Settings page's tab names to `LAUNCHER_TABS`.
+- **Open folder**: opens NVForever's own folder (settings, saves, logs) in the system's file manager. It
+  was a button in the top bar until the window's buttons took its place (below).
 
 ## Top and bottom bars
 
@@ -384,10 +386,41 @@ Graphics, the launcher on High performance [design].
   every second; the watch asks for a repaint when the game ends (#6520 [hypothesis]: a
   window drawing through OpenGL while the driver is reset for the game may stop answering).
 
+## The window's frame
+
+[design: #ISSUE] The window has no title bar and no border of the system's. The launcher draws its frame
+itself (`src/window_frame.rs`), so a theme or a style goes all the way to the window's edge.
+
+- **Minimise**, **Maximise** (**Restore** while the window fills the screen) and **Close** stand at the right
+  end of the top bar. They are regular buttons, so the pictures of a style or of a player's theme dress them.
+  Close goes the way the system's button did, so an update, a benchmark or an install still holds the window.
+- The theme dropdown stands to the left of them, as high as they are, and **Reset** and "Update to vX" to the left
+  of it. It was under the launcher's name before. Desert Dusk's top bar has a frame for it there.
+- The top bar moves the window where nothing else stands on it. A pull that begins on a button or the theme
+  dropdown does nothing. A double click there fills the screen, or puts
+  the window back. While the window fills the screen, the buttons reach up to its edge and Close into its
+  corner.
+- The outer 5 points of each side, and 10 at a corner, resize the window.
+- An open dialog covers the page and not the frame: the window can still be moved, minimised and closed.
+- Once the system moves or resizes the window, the launcher tells egui that the mouse was let go
+  (`App::raw_input_hook`). A window manager on Linux keeps that moment to itself, and egui, still waiting for it,
+  missed the next click [observed: 2026-12-31, X11 with openbox].
+- Without a style a line in the theme's colour goes round the window. A style's pictures end in an edge of
+  their own.
+- The system still moves and resizes the window, and on Windows it keeps the styles of a window with a title
+  bar [documented: winit 0.30.13, `src/platform_impl/windows/window_state.rs`]. So dragging it to the side of the
+  screen, the Windows key with an arrow and Alt+Space should work as they did [hypothesis]. Two things are
+  gone: the menu on a right click, which winit could show on Windows [documented: winit 0.30.13,
+  `Window::show_window_menu`], and the layouts that Windows 11 shows over Maximise, for which a window has to
+  tell Windows where that button is [documented: Microsoft Learn, "Support snap layouts for desktop apps on
+  Windows 11"].
+- macOS keeps the system's frame, since winit cannot resize a window without one there, and the launcher draws
+  none of the above.
+
 ## Spacing
 
 [design] Without a custom style, the launcher keeps little empty space, so that more of a page shows
-at once and all ten entries of the side bar fit in the smallest window (900x560).
+at once and all eleven entries of the side bar fit in the smallest window (900x560).
 
 - Rows are 6 points apart; a card has 12 points at its sides and 10 above and below.
 - The top bar is one row, the side bar is 180 points wide and the page's margin is 12 by 8.

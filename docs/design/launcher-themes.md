@@ -13,8 +13,9 @@ picked from a small dropdown, bring the feel of the game's own menus: a warm amb
 ## Goals
 
 - Three themes: **Classic** (today's look, the default), **Mojave amber**, **Phosphor green**.
-- A dropdown in the top bar's upper left, under the "NVForever" title, that switches the
-  theme live (no restart), with a **Scanlines** choice (Off, Subtle, Strong) in the same dropdown.
+- A dropdown at the right end of the top bar, beside the window's buttons (#ISSUE; under the
+  "NVForever" title before), that switches the theme live (no restart), with a **Scanlines** choice
+  (Off, Subtle, Strong) in the same dropdown.
 - Each theme carries its author and, where it has one, the game it is inspired by, shown in
   the entry's tooltip: "Inspired by Fallout: New Vegas. Theme by Original None (Discord)".
   Later themes get their own credit the same way.
@@ -117,8 +118,8 @@ game's HUD colour choice (`engine/nvf-play/src/interface.rs` `AMBER_RGB`, the
 
 ### The dropdown
 
-- In `top_bar`, the small "Launcher" label under the title becomes a row: "Launcher" and a
-  small `ComboBox` showing the theme's name.
+- In `top_bar`, a small `ComboBox` beside the window's buttons shows the theme's name. It is as high as
+  they are and 150 points wide, or as wide as a longer name needs [design: #ISSUE].
 - Each entry's tooltip: "Inspired by <game>. Theme by <author>", or "Theme by NVForever"
   for Classic.
 - Under the entries, a separator and a **Scanlines** choice (Off, Subtle, Strong). It's greyed in Classic, with
