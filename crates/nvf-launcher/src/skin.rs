@@ -273,6 +273,53 @@ pub const STYLES: &[BuiltIn] = &[BuiltIn {
         "warning_plate.webp",
     ),
     fonts: &[],
+}, BuiltIn {
+    id: "mutagen",
+    name: "Mutagen Green",
+    made_for: "mojave",
+    json: include_str!("../skins/mutagen/skin.json"),
+    pictures: pictures!("mutagen":
+        "bottom_bar.webp",
+        "bottom_bar_strip.webp",
+        "button.webp",
+        "card_frame.webp",
+        "content_frame.webp",
+        "content_frame_light.webp",
+        "heading_ornament.webp",
+        "icon_benchmark.webp",
+        "icon_benchmark_open.webp",
+        "icon_code_mods.webp",
+        "icon_code_mods_open.webp",
+        "icon_coop.webp",
+        "icon_coop_open.webp",
+        "icon_folder.webp",
+        "icon_game.webp",
+        "icon_game_open.webp",
+        "icon_github.webp",
+        "icon_home.webp",
+        "icon_home_open.webp",
+        "icon_introduction.webp",
+        "icon_introduction_open.webp",
+        "icon_mods.webp",
+        "icon_mods_open.webp",
+        "icon_settings.webp",
+        "icon_settings_open.webp",
+        "icon_website.webp",
+        "main_button.webp",
+        "message_frame.webp",
+        "page_button.webp",
+        "page_button_open.webp",
+        "page_scene.webp",
+        "page_scene_light.webp",
+        "section_ornament.webp",
+        "selected_marker.webp",
+        "side_bar.webp",
+        "text_box_frame.webp",
+        "top_bar.webp",
+        "top_bar_readout.webp",
+        "warning_plate.webp",
+    ),
+    fonts: &[],
 }];
 
 /// A style's `skin.json`. What it draws beside `main_button`, `button`, `page_button` and `icons` stands
@@ -1274,7 +1321,7 @@ pub(crate) mod tests {
     /// As the owner of the launcher picked them from pictures, one for each style.
     #[test]
     fn every_built_in_style_blends_as_picked() {
-        let picked = [("riveted", [216, 203, 166]), ("atomic", [230, 219, 189]), ("dusk", [233, 204, 156]), ("roman", [226, 207, 174]), ("frontier", [244, 232, 208])];
+        let picked = [("riveted", [216, 203, 166]), ("atomic", [230, 219, 189]), ("dusk", [233, 204, 156]), ("roman", [226, 207, 174]), ("frontier", [244, 232, 208]), ("mutagen", [227, 217, 180])];
         assert_eq!(STYLES.len(), picked.len());
         for (id, [r, g, b]) in picked {
             let style = STYLES.iter().find(|s| s.id == id).unwrap();
