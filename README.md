@@ -1,51 +1,78 @@
 # Launcher work for NVForever
 
-## To post
+## To do
 
-1. **Hover effects:** [open the filled-in form](https://github.com/Forever-Engine/NVForever/issues/new?template=5-feature.yml&title=%5BFeature%5D+Launcher:+buttons,+tabs+and+switches+move+under+the+mouse&what=Buttons,+tabs+and+switches+in+the+launcher+would+answer+the+mouse+in+a+moment+instead+of+flipping+from+one+look+to+the+next.+They+light+up+and+grow+by+a+point,+sink+in+while+they%27re+pressed,+and+a+tab+fades+open.+It+works+in+every+theme,+in+every+style+and+without+one.%0A%0A!%5BWithout+a+style:+Classic,+Mojave+amber+and+Phosphor+green%5D(https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/abab7a7e4ceb54018cc47b14441cd624b2b9f6c7/hover-plain-themes.gif)%0A%0A!%5BIn+a+style:+Atomic+Radio%5D(https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/abab7a7e4ceb54018cc47b14441cd624b2b9f6c7/hover-atomic-radio.gif)%0A%0AThese+are+previews,+not+screenshots:+the+new+button+code,+drawing+on+a+stand-in+for+egui.%0A%0A**What+moves:**+every+button,+the+side+bar,+the+Settings+tabs,+Play+and+the+big+buttons+beside+it,+switches,+the+fold+triangles+in+the+mod+list,+a+store+card%27s+edge+and+the+newest+save%27s+picture.+Tick+boxes,+round+choices,+dropdowns,+sliders+and+links+are+egui%27s+own+and+stay+as+they+are.%0A%0A**What+stays:**%0A%0A-+At+rest+everything+is+drawn+as+before.%0A-+Words+don%27t+move,+and+no+button+takes+more+room.%0A-+A+label+on+a+picture+keeps+4.5:1+on+the+way+too.%0A-+A+launcher+nobody+touches+draws+no+more+often+than+today.+A+fade+lasts+0.26+s+at+most,+and+new+frames+are+asked+for+only+until+it%27s+done.%0A%0A**How+it+goes+with+%239517:**+that+one+is+about+art+that+moves+by+itself.+This+one+adds+no+pictures+and+leaves+%2310888%27s+code+alone.+The+%60Animations%60+switch+planned+there+can+turn+this+off+as+well,+by+setting+egui%27s+%60animation_time%60+to+0.%0A%0AFor+the+launcher%27s+owner+to+agree:+0.10+s+to+light+up+and+0.26+s+to+go+dark,+0.05+s+to+sink+in+and+0.16+s+to+come+up,+0.16+s+to+fade+open+and+0.26+s+to+fade+back,+and+one+point+of+growth.%0A%0AI%27m+Certified+Unlucky,+the+artist+of+the+built-in+styles.+I%27m+taking+this+one+myself,+working+with+an+AI+assistant+(Claude),+which+wrote+the+code.+AGENTS.md+keeps+AI+sessions+off+issues+labelled+%60human+contributor%60,+so+this+one+shouldn%27t+get+that+label.+A+draft+pull+request+will+follow.%0A%0ADone+looks+like:+it+works+in+every+theme+and+style,+the+launcher%27s+tests+pass,+and+real+screenshots+are+on+the+pull+request.&why=Today+a+button+changes+its+look+in+a+single+frame,+and+tabs+and+gold+buttons+barely+react+to+the+mouse.), pick **Other** under "Kind" and submit.
-2. **Roman Crimson, reply to the review:** copy this into a comment on [pull request #10978](https://github.com/Forever-Engine/NVForever/pull/10978).
+### 1. Frontier Tan
 
-```markdown
-Thanks for looking so closely. Here's what was missing.
-
-**The specks** in the laurel are gone (39c82d144a).
-
-**Tests**, [run on my fork](https://github.com/Donovanmlynn/NVForever-themes/actions/runs/52864973110). Its commit only adds the workflow and its script to this branch.
-
-- `cargo test --release --locked -p nvf-launcher`: 796 passed, 0 failed, 5 ignored
-- `cargo clippy --release --locked -p nvf-launcher --all-targets -- -D warnings`: no warnings
-
-**Screenshots** of the real launcher, from the same run on Linux. The light theme is a custom one in parchment and crimson.
-
-| | Mojave amber | Light theme |
-|---|---|---|
-| Home | ![Roman Crimson: Home in Mojave amber](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/7205fe9a935e29a42072e9eea562d3432fa731d2/real/roman-mojave-home.png) | ![Roman Crimson: Home in a light theme](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/7205fe9a935e29a42072e9eea562d3432fa731d2/real/roman-light-home.png) |
-| Settings | ![Roman Crimson: Settings in Mojave amber](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/7205fe9a935e29a42072e9eea562d3432fa731d2/real/roman-mojave-settings.png) | ![Roman Crimson: Settings in a light theme](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/7205fe9a935e29a42072e9eea562d3432fa731d2/real/roman-light-settings.png) |
-| Smallest window | ![Roman Crimson: The smallest window in Mojave amber](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/7205fe9a935e29a42072e9eea562d3432fa731d2/real/roman-mojave-small.png) | ![Roman Crimson: The smallest window in a light theme](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/7205fe9a935e29a42072e9eea562d3432fa731d2/real/roman-light-small.png) |
-
-I'm Certified Unlucky on Discord, and I've confirmed there that this account is mine.
-```
-
-3. **Frontier Tan, reply to the review:** copy this into a comment on [pull request #10979](https://github.com/Forever-Engine/NVForever/pull/10979).
+Open [pull request #10979](https://github.com/Forever-Engine/NVForever/pull/10979), tap **···** on your first post and pick **Edit**. Replace the whole text with this one and save:
 
 ```markdown
-Thanks for the review. Here's what was missing.
+Fixes #10977
 
-**Tests**, [run on my fork](https://github.com/Donovanmlynn/NVForever-themes/actions/runs/52864972750). Its commit only adds the workflow and its script to this branch.
+## What changed
 
-- `cargo test --release --locked -p nvf-launcher`: 796 passed, 0 failed, 5 ignored
-- `cargo clippy --release --locked -p nvf-launcher --all-targets -- -D warnings`: no warnings
+A new built-in launcher style, Frontier Tan (id `frontier`): tan map paper, riveted olive plates, brass and a windpump among Joshua trees. It's made after my own mockup (Nano Banana 3) and stays off until a player picks it.
 
-**Screenshots** of the real launcher, from the same run on Linux. The light theme is a custom one in the colours of the mockup's page.
-
-| | Mojave amber | Light theme |
+| | Mojave amber | A light theme |
 |---|---|---|
 | Home | ![Frontier Tan: Home in Mojave amber](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/7205fe9a935e29a42072e9eea562d3432fa731d2/real/frontier-mojave-home.png) | ![Frontier Tan: Home in a light theme](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/7205fe9a935e29a42072e9eea562d3432fa731d2/real/frontier-light-home.png) |
 | Settings | ![Frontier Tan: Settings in Mojave amber](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/7205fe9a935e29a42072e9eea562d3432fa731d2/real/frontier-mojave-settings.png) | ![Frontier Tan: Settings in a light theme](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/7205fe9a935e29a42072e9eea562d3432fa731d2/real/frontier-light-settings.png) |
-| Smallest window | ![Frontier Tan: The smallest window in Mojave amber](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/7205fe9a935e29a42072e9eea562d3432fa731d2/real/frontier-mojave-small.png) | ![Frontier Tan: The smallest window in a light theme](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/7205fe9a935e29a42072e9eea562d3432fa731d2/real/frontier-light-small.png) |
 
-I'm Certified Unlucky on Discord, and I've confirmed there that this account is mine.
+These are screenshots of the real launcher on Linux. The light theme is a custom one in the colours of the mockup's page.
+
+- `crates/nvf-launcher/skins/frontier/`: 38 WebP pictures (330 KB), `skin.json` and `CREDITS`.
+- Registered in `STYLES`, named in the allow-list of `game-data-guard.yml`, in `LEGAL.md` and in the docs.
+- Tests: `frontier_is_there` is new, `every_built_in_style_blends_as_picked` knows the paper colour, and the dropdown tests count four styles.
+
+`[design]` decisions (#6949, Phase 4), for the launcher's owner to agree:
+
+1. The paper colour is `#F4E8D0`.
+2. Its bars are pale paper in every theme, with dark words of the style's own (`ink`).
+3. The page buttons are olive, not cream as in the mockup, so that a dark theme's words read on them.
+4. The top bar is 72 points tall, as in Roman Crimson (#10971). The other styles use 64.
+5. The mockup's statues, bear, seal and lettering are left out of every picture (`CREDITS`).
+
+I worked with an AI assistant (Claude). It cut or redrew the pictures from my mockup, drew new ones where the mockup couldn't be used and wrote the code changes.
+
+Roman Crimson (#10971) changes the same lists. I'll merge main into whichever of the two lands second.
+
+## How it was checked
+
+On my fork, in [this run](https://github.com/Donovanmlynn/NVForever-themes/actions/runs/52864972750). Its commit only adds the workflow and its script to this branch.
+
+- `cargo test --release --locked -p nvf-launcher`: 796 passed, 0 failed, 5 ignored
+- `cargo clippy --release --locked -p nvf-launcher --all-targets -- -D warnings`: no warnings
+- `cargo check --workspace --all-targets --release --locked`: OK
+- The screenshots above, and the smallest window in both themes
+
+By hand:
+
+- `python -m unittest discover -s tools/release/tests`: 221 tests, OK
+- `python tools/release/check_workflows.py`: 0 problems
+- The steps of `game-data-guard.yml`: OK, and it still refuses a picture that isn't listed
+- A Python port of the launcher's style tests (sizes, seams, words readable in every theme): OK for this style and the three shipped ones
+
+Not run: the engine's tests, since nothing in `engine/` changed, and `settings-launcher-menu`, the one scenario `python tools/smoke plan` lists. Maintainer, please run that one.
+
+## Clean-room checklist
+See [CONTRIBUTING.md](https://github.com/LootJunkieAzza/NVForever/blob/main/CONTRIBUTING.md#clean-room-rules).
+- [x] No game data, goldens or game-derived dumps are included, and no game content is copied: records are cited by FormID/EditorID, not quoted (no script source, dialogue, message, book or quest text, no record field values; tests use made-up ones).
+- [x] Format and behaviour facts are written in `docs/spec-notes/` and tagged `[documented]` (with a source), `[observed]` or `[hypothesis]`.
+- [x] Nothing was taken from leaked, decompiled or disassembled Bethesda/Gamebryo code (no Ghidra, IDA or similar on the game or the G.E.C.K.), and nv-rs was not opened.
+- [x] Every new constant or behaviour is backed by a cited source or an observation in the original game, or is tagged `[hypothesis]` or `[design]` and listed in "What changed". Text the game shows that is not in its data files is tagged `[observed]` from the running game or is my own wording; none was read out of the game's executable. `[observed: FalloutNV.esm …]` facts say how they were read. Nothing here adds game content (perks, items, minigames, quests) to the engine; that goes in a code mod.
+- [x] No parity-lab goldens, scenarios, tolerances or comparators were changed to make a test pass.
+- [x] This is my own work (or I have the right to submit it), I license it under GPL-3.0-or-later, and my commits are signed off (`git commit -s`, the [Developer Certificate of Origin](https://developercertificate.org/)).
 ```
+
+Then post this as a comment there:
+
+```markdown
+The test results and screenshots are in the description now. I'm Certified Unlucky on Discord, and I've confirmed there that this account is mine.
+```
+
+### 2. Roman Crimson and the hover effects
+
+Not ready yet: their tests are still running. This page gets both texts as soon as they've passed.
 
 ## Once Discord has settled who builds the new window
 
@@ -55,6 +82,7 @@ I'm Certified Unlucky on Discord, and I've confirmed there that this account is 
 
 - **Roman Crimson**: [issue #10971](https://github.com/Forever-Engine/NVForever/issues/10971), [pull request #10978](https://github.com/Forever-Engine/NVForever/pull/10978)
 - **Frontier Tan**: [issue #10977](https://github.com/Forever-Engine/NVForever/issues/10977), [pull request #10979](https://github.com/Forever-Engine/NVForever/pull/10979)
+- **Hover effects**: [issue #11005](https://github.com/Forever-Engine/NVForever/issues/11005)
 - **The fire and the windpump**: comment on [issue #9517](https://github.com/Forever-Engine/NVForever/issues/9517)
 
 ## The real launcher
@@ -69,6 +97,8 @@ Screenshots and films from the test runs on this fork (Linux).
 ![The window without the system's border, in every style](real/window-styles.png)
 
 ![The window without the system's border, in the base themes](real/window-themes.png)
+
+![A mouse moving, filling and resizing the new window](real/window-real-mouse.gif)
 
 ![Hover effects without a style](real/hover-real-plain-mojave.gif)
 
