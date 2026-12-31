@@ -1,0 +1,5 @@
+windows tests, together: FAILED
+windows clippy, together: ok
+windows tests, alone: ok
+windows clippy, alone: ok
+commit f644cc0f6da159a4d4ee5fcfd22444b74c99db27, windows
