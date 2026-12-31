@@ -1060,7 +1060,7 @@ mod tests {
         let mut all = Vec::new();
         files(src, &mut all);
         // What makes the colours: themes, styles and pictures. The phone's launcher has its own look.
-        const MAKERS: [&str; 10] = ["theme.rs", "custom_theme.rs", "theme_picture.rs", "readable.rs", "blend.rs", "skin.rs", "skin_paint.rs", "skin_geometry.rs", "button_look.rs", "mobile.rs"];
+        const MAKERS: [&str; 11] = ["theme.rs", "custom_theme.rs", "theme_picture.rs", "readable.rs", "blend.rs", "skin.rs", "skin_paint.rs", "skin_lights.rs", "skin_geometry.rs", "button_look.rs", "mobile.rs"];
         let mut own = Vec::new();
         for path in all {
             let name = path.strip_prefix(src).unwrap();

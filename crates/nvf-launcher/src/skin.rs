@@ -623,6 +623,7 @@ struct Files {
     /// Each file, and whether it is drawn whole at other sizes than its own (then it needs mipmaps).
     pictures: Vec<(String, Decoded, bool)>,
     parts: Vec<(String, Read)>,
+    lights: crate::skin_lights::Read,
 }
 
 /// The colours `d` holds inside `text`; those of all of it when nothing is left inside.
@@ -683,7 +684,13 @@ fn read(style: &BuiltIn, max_side: u32, p: &Palette) -> Option<Files> {
         let cut = Slice { size: [d.width, d.height], insets: part.insets, text, face: part.face.unwrap_or(text), corner: part.corner, density: part.density, edge: part.edge };
         parts.push((name, Read { file, cut, range: range_inside(d, text), part }));
     }
-    Some(Files { metrics, colours: blend.map(|b| b.colours(p)), shade: blend.and_then(|b| b.page_shade(p)), play_mark, ink, font, pictures, parts })
+    let kept: Vec<String> = file.pictures().into_iter().filter(|(_, part)| part.keep).map(|(name, _)| name).collect();
+    let lights = crate::skin_lights::read(style.id, theme::dark_text(p), |part, d| {
+        if let Some(painter) = &painter {
+            painter.paint(if kept.iter().any(|name| name == part) { Role::Keep } else { role(part) }, d);
+        }
+    });
+    Some(Files { metrics, colours: blend.map(|b| b.colours(p)), shade: blend.and_then(|b| b.page_shade(p)), play_mark, ink, font, pictures, parts, lights })
 }
 
 /// A picture that is cut keeps its size, so it needs no mipmaps; one drawn whole (an icon) may be
@@ -693,14 +700,16 @@ fn texture_options(whole: bool) -> TextureOptions {
 }
 
 fn upload(id: &str, files: Files, ctx: &Context) -> Worn {
+    crate::skin_lights::clear();
     let textures = files.pictures.into_iter().map(|(name, d, whole)| {
         let image = egui::ColorImage::from_rgba_premultiplied([d.width as usize, d.height as usize], &d.rgba);
         ctx.load_texture(format!("style-{id}-{name}"), image, texture_options(whole))
     });
-    let (textures, ink) = (textures.collect::<Vec<_>>(), files.ink);
+    let (textures, ink, mut lights) = (textures.collect::<Vec<_>>(), files.ink, files.lights);
     let (mut art, mut pics) = (BTreeMap::new(), BTreeMap::new());
     for (name, Read { file, part, cut, range }) in files.parts {
         let texture = textures[file].clone();
+        crate::skin_lights::load(&name, texture.id(), &mut lights, ctx);
         let label = part.ink.map(|own| (own.plate, own.text)).or(ink.map(|i| (i.plate, i.text)));
         pics.insert(name.clone(), Pic { id: texture.id(), range, slice: Some(cut), ink: label });
         art.insert(name, Rc::new(Art { texture, cut, anchor: part.anchor, around: part.around, clear: part.clear, range, ink }));

@@ -230,7 +230,15 @@ fn picture(ui: &Ui, art: &Art, rect: Rect) -> egui::Shape {
 
 /// [`picture`] with its colours multiplied by `tint`.
 fn tinted(ui: &Ui, art: &Art, rect: Rect, tint: Color32) -> egui::Shape {
-    let mut mesh = egui::Mesh::with_texture(art.texture.id());
+    match crate::skin_lights::playing(ui, art.texture.id()) {
+        Some(now) => now.over(ui, art.texture.id(), &art.cut, rect, |id, tint| still(ui, art, id, rect, tint)),
+        None => still(ui, art, art.texture.id(), rect, tint),
+    }
+}
+
+/// `texture`, a picture of the size of `art`, as it is.
+fn still(ui: &Ui, art: &Art, texture: egui::TextureId, rect: Rect, tint: Color32) -> egui::Shape {
+    let mut mesh = egui::Mesh::with_texture(texture);
     // On a light page a shadow that lies twice shows, with a hard end.
     if worn(ui).is_some_and(|w| w.shade.is_some()) {
         for c in crossed(rect, &art.cut, ui.ctx().pixels_per_point()) {
@@ -449,6 +457,17 @@ pub fn centre(ui: &Ui, left: f32, right: f32) {
     let mut mesh = egui::Mesh::with_texture(art.texture.id());
     let (width, sides) = (art.cut.size[0], art.cut.insets);
     let (off, from, to) = if whole { (0.0, 0, width) } else { (wings.0, sides.left, width.saturating_sub(sides.right)) };
+    if let Some(now) = crate::skin_lights::playing(ui, art.texture.id()) {
+        let u = |x: u32| x as f32 / width.max(1) as f32;
+        let rect = Rect::from_min_size(at.min + egui::vec2(off, 0.0), egui::vec2(art.cut.points(to.saturating_sub(from)), art.cut.natural().y));
+        let quad = crate::skin_geometry::SliceQuad { rect, uv: Rect::from_min_max(egui::pos2(u(from), 0.0), egui::pos2(u(to), 1.0)) };
+        ui.painter().add(now.shape(art.texture.id(), art.cut.size, &[quad], |id, tint| {
+            let mut mesh = egui::Mesh::with_texture(id);
+            mesh.add_rect_with_uv(quad.rect, quad.uv, tint);
+            egui::Shape::mesh(mesh)
+        }));
+        return;
+    }
     columns(&mut mesh, &art, at.min + egui::vec2(off, 0.0), from, to);
     ui.painter().add(egui::Shape::mesh(mesh));
 }

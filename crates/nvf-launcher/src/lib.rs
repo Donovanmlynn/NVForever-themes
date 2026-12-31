@@ -60,6 +60,8 @@ mod skin;
 #[cfg(feature = "desktop")]
 pub mod skin_geometry;
 #[cfg(feature = "desktop")]
+mod skin_lights;
+#[cfg(feature = "desktop")]
 mod skin_paint;
 pub mod start;
 #[cfg(feature = "desktop")]
