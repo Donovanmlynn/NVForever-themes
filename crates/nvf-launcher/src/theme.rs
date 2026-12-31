@@ -781,11 +781,76 @@ pub fn scanlines(ctx: &egui::Context, level: Scanlines) {
     scanlines_in(&painter, ctx.content_rect(), 0.0, level);
 }
 
+/// Whether the scanlines move: `[Launcher] ScanlinesMove=1`. A try-out on this fork only.
+#[cfg(feature = "desktop")]
+static SCANLINES_MOVE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+#[cfg(feature = "desktop")]
+pub fn move_scanlines(on: bool) {
+    SCANLINES_MOVE.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+#[cfg(feature = "desktop")]
+pub fn scanlines_move() -> bool {
+    SCANLINES_MOVE.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// After `t` seconds: how many points the lines have crawled down, and how far the band of light has rolled down the screen (0 to 1).
+#[cfg(feature = "desktop")]
+fn rolled(t: f64) -> (f32, f32) {
+    ((t * 5.0).rem_euclid(3.0).floor() as f32, (t / 6.0).rem_euclid(1.0) as f32)
+}
+
+/// How high the band is above its bright lower edge, and how soon it ends below that.
+#[cfg(feature = "desktop")]
+const BAND: [f32; 2] = [150.0, 7.0];
+
+/// The band of light that rolls down an old monitor: faint in the accent on a dark page, a faint shade on a light one.
+#[cfg(feature = "desktop")]
+fn band(painter: &egui::Painter, screen: egui::Rect, way: f32, level: Scanlines) {
+    let p = p();
+    let edge = screen.top() - 20.0 + way * (screen.height() + BAND[0] + 40.0);
+    let most = if level == Scanlines::Strong { 0.085 } else { 0.055 };
+    let light = |k: f32| {
+        let of = |v: u8| (v as f32 * most * k).round() as u8;
+        if dark_text(&p) { Color32::from_black_alpha((most * 128.0 * k).round() as u8) } else { Color32::from_rgba_premultiplied(of(p.gold.r()), of(p.gold.g()), of(p.gold.b()), 0) }
+    };
+    const STEPS: u32 = 10;
+    let mut mesh = egui::Mesh::default();
+    for i in 0..=STEPS + 1 {
+        let k = i as f32 / STEPS as f32;
+        let (y, colour) = if i <= STEPS { (edge - BAND[0] * (1.0 - k), light(k.powf(2.2))) } else { (edge + BAND[1], light(0.0)) };
+        mesh.colored_vertex(egui::pos2(screen.left(), y), colour);
+        mesh.colored_vertex(egui::pos2(screen.right(), y), colour);
+        if i > 0 {
+            mesh.add_triangle(2 * i - 2, 2 * i - 1, 2 * i);
+            mesh.add_triangle(2 * i - 1, 2 * i, 2 * i + 1);
+        }
+    }
+    painter.with_clip_rect(painter.clip_rect().intersect(screen)).add(egui::Shape::mesh(mesh));
+}
+
 /// Scanlines over `screen`, whose corners are `corner` round: a dark line every 3 points of the window.
 #[cfg(feature = "desktop")]
 pub fn scanlines_in(painter: &egui::Painter, screen: egui::Rect, corner: f32, level: Scanlines) {
     let line = Stroke::new(1.0, Color32::from_black_alpha(level.alpha()));
-    let first = painter.ctx().content_rect().top() + 1.5;
+    let ctx = painter.ctx();
+    let mut crawled = 0.0;
+    if scanlines_move() && level != Scanlines::Off && std::env::var_os("NVF_LAUNCHER_SHOT").is_none() {
+        // Without the window's focus they stay where they are.
+        let id = egui::Id::NULL.with("scanlines-run");
+        let (now, on) = ctx.input(|i| (i.time, i.viewport().focused == Some(true) && i.viewport().minimized != Some(true)));
+        let (last, mut run) = ctx.data(|d| d.get_temp::<(f64, f64)>(id)).unwrap_or((now, 0.0));
+        if on {
+            run += (now - last).clamp(0.0, 0.25);
+            ctx.request_repaint_after(std::time::Duration::from_millis(50));
+        }
+        ctx.data_mut(|d| d.insert_temp(id, (now, run)));
+        let (crawl, way) = rolled(run);
+        crawled = crawl;
+        band(painter, screen, way, level);
+    }
+    let first = ctx.content_rect().top() + 1.5 + crawled - 3.0;
     let mut y = first + ((screen.top() - first) / 3.0).ceil().max(0.0) * 3.0;
     while level != Scanlines::Off && y < screen.bottom() {
         // How far the line is into a corner, and how much of it the corner cuts off there.
@@ -1244,6 +1309,13 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn scanlines_roll_round() {
+        assert_eq!(rolled(0.0), (0.0, 0.0));
+        assert_eq!([0.1, 0.25, 0.45, 0.65].map(|t| rolled(t).0), [0.0, 1.0, 2.0, 0.0], "a point at a time, from line to line");
+        assert!((rolled(3.0).1 - 0.5).abs() < 1e-6 && (rolled(603.0).1 - 0.5).abs() < 1e-3);
     }
 
     #[test]

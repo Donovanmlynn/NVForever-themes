@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Throwaway, on this fork only: the launcher's own tests, a real mouse on its own window frame, and real pictures of
 # it in every theme and style. Not part of any pull request. Everything it finds goes to out/.
-#   bash window-check.sh checks | mouse | pictures | lights | verdict
+#   bash window-check.sh checks | mouse | pictures | lights | scanlines | verdict
 set -uo pipefail
 mkdir -p out
 say() { echo "$*" | tee -a out/summary.txt; }
@@ -17,7 +17,7 @@ export LIBGL_ALWAYS_SOFTWARE=1 WINIT_UNIX_BACKEND=x11 WINIT_X11_SCALE_FACTOR=1; 
 
 home() { # name, theme, style: a home folder of its own
   local h="$TMP/home-$1"; rm -rf "$h"; mkdir -p "$h/themes"; cp -r "$TMP/samples/." "$h/themes/"
-  printf '[Launcher]\nNews=%s\nIntroSeen=1\nTheme=%s\nStyle=%s\n' "${NEWS:-0}" "$2" "$3" > "$h/NVForever.ini"; echo "$h"
+  printf '[Launcher]\nNews=%s\nIntroSeen=1\nTheme=%s\nStyle=%s\nScanlinesMove=%s\n' "${NEWS:-0}" "$2" "$3" "${MOVE:-0}" > "$h/NVForever.ini"; echo "$h"
 }
 look() { # name, theme, style: the window at its usual and its smallest size, and with the mouse on Close
   local h; h=$(home "$1" "$2" "$3")
@@ -92,6 +92,19 @@ case ${1:-} in
       if [ -s "out/lights-$s.mp4" ]; then say "lights $s: ok, $(grep cpu "out/lights-$s.log")"; else say "lights $s: FAILED"; tail -n 5 "out/lights-$s.log"; fi
     done
     ;;
+  scanlines) # the try-out of moving scanlines: a film without a style and one with
+    for l in "phosphor " "mojave mutagen"; do
+      t=${l% *} st=${l#* }; h=$(MOVE=1 home "scan-$t" "$t" "$st")
+      NVFOREVER_HOME="$h" NVF_LAUNCHER_PAGE=game APP="$BIN" OUT="$PWD/out/scan-$t" timeout 120 xvfb-run -a -s "-screen 0 1180x760x24" bash -c '
+        openbox --sm-disable & wm=$!; sleep 2
+        "$APP" & p=$!; sleep 9; W=$(xdotool search --onlyvisible --name "NVForever Launcher" | tail -n 1)
+        xdotool windowmove "$W" 0 0; xdotool windowfocus "$W"; xdotool mousemove 500 690; sleep 2
+        ffmpeg -y -loglevel error -f x11grab -draw_mouse 0 -framerate 30 -video_size 1180x760 -i "$DISPLAY" -t 9 -c:v libx264 -preset ultrafast -crf 12 -pix_fmt yuv444p "$OUT.mp4"
+        Y=30; [ -s "$NVFOREVER_HOME/x" ] || xdotool mousemove 980 $Y; sleep 0.3; xdotool click 1; sleep 1.5; import -window root "$OUT-menu.png"
+        kill "$p" "$wm"; wait "$p" 2>/dev/null; true' > "out/scan-$t.log" 2>&1
+      if [ -s "out/scan-$t.mp4" ]; then say "moving scanlines, $t: ok"; else say "moving scanlines, $t: FAILED"; tail -n 5 "out/scan-$t.log"; fi
+    done
+    ;;
   verdict) cat out/summary.txt; ! grep -q FAILED out/summary.txt ;;
-  *) echo "usage: $0 checks|mouse|pictures|lights|verdict"; exit 2 ;;
+  *) echo "usage: $0 checks|mouse|pictures|lights|scanlines|verdict"; exit 2 ;;
 esac

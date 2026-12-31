@@ -1557,6 +1557,7 @@ impl App {
         self.ini = IniForm::read(&self.ini_text);
         self.resolve_theme();
         self.scanlines = theme::Scanlines::from_ini(ini_get(&self.ini_text, LAUNCHER, "Scanlines").as_deref());
+        theme::move_scanlines(ini_get(&self.ini_text, LAUNCHER, "ScanlinesMove").as_deref() == Some("1"));
         // None set: the box starts on Steam's usual folder when the game is there; it is
         // stored only by Save (#2938).
         if self.game_edit.is_empty() {

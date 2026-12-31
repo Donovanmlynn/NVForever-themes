@@ -235,6 +235,7 @@ impl App {
             None => builtin(&self.themes.in_use).name.to_string(),
         };
         let mut lines = self.scanlines;
+        let moved = theme::scanlines_move();
         let in_use = self.themes.in_use.clone();
         let customs: Vec<(String, String, String)> = self
             .themes
@@ -288,6 +289,9 @@ impl App {
         if lines != self.scanlines {
             self.scanlines = lines;
             self.save_theme_key("Scanlines", lines.ini());
+        }
+        if theme::scanlines_move() != moved {
+            self.save_theme_key("ScanlinesMove", if moved { "0" } else { "1" });
         }
     }
 
@@ -754,7 +758,14 @@ pub(super) fn dropdown(ui: &mut egui::Ui, v: &Dropdown, lines: &mut theme::Scanl
     // The theme's own switch, not the fallback colours'.
     let offered = theme::shown().scanlines;
     ui.add_enabled_ui(offered, |ui| {
-        ui.label(RichText::new("Scanlines").small().color(theme::p().weak)).on_disabled_hover_text("This theme has no scanlines.");
+        ui.horizontal(|ui| {
+            ui.label(RichText::new("Scanlines").small().color(theme::p().weak)).on_disabled_hover_text("This theme has no scanlines.");
+            let mut moving = theme::scanlines_move();
+            let tick = ui.add_enabled(*lines != theme::Scanlines::Off, egui::Checkbox::new(&mut moving, RichText::new("Moving").small()));
+            if tick.on_hover_text("The lines crawl, and a faint band of light rolls down, as on an old monitor.").changed() {
+                theme::move_scanlines(moving);
+            }
+        });
         ui.horizontal(|ui| {
             for l in theme::Scanlines::ALL {
                 ui.radio_value(lines, l, l.label()).on_hover_text("Lines like an old monitor's, across the window, or across the page while a style is on. Text stays as readable.");
