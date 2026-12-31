@@ -273,6 +273,7 @@ impl Playing {
         if films.iter().any(|f| rect.height() < f.room) {
             return draw(texture, Color32::WHITE);
         }
+        let ground = Ground { quads: &quads, size: cut.size, pixel: cut.points(1) };
         let mut mesh = Mesh::with_texture(sheet.id());
         for film in films {
             let Some(mut from) = film.now(self.t) else { continue };
@@ -280,12 +281,12 @@ impl Playing {
             if film.flip {
                 (from[0], cell[0]) = (from[0] + cell[0], -cell[0]);
             }
-            if let Some((rect, uv)) = laid(&quads, cut.size, film.at, rect, from, cell, sheet.size_vec2()) {
+            if let Some((rect, uv)) = ground.laid(film.at, rect, from, cell, sheet.size_vec2()) {
                 mesh.add_rect_with_uv(rect, uv, Color32::WHITE);
             }
         }
         for piece in &self.lights.curves.pieces {
-            piece.put(self.t, &quads, cut.size, sheet.size_vec2(), &mut mesh);
+            piece.put(self.t, &ground, sheet.size_vec2(), &mut mesh);
         }
         let part = draw(with.as_ref().map_or(texture, |with| with.id()), Color32::WHITE);
         Shape::Vec(vec![part, Shape::mesh(mesh)])
@@ -340,40 +341,49 @@ fn pieces(quads: &[SliceQuad], size: [u32; 2], at: [f32; 4], from: [f32; 2], cel
     out
 }
 
-/// How the piece of a part that shows the pixel `x`, `y` of its picture lies: where that pixel is, and how large one is.
-fn ground(quads: &[SliceQuad], size: [u32; 2], x: f32, y: f32) -> Option<(egui::Pos2, [f32; 2])> {
-    let (wide, high) = (size[0].max(1) as f32, size[1].max(1) as f32);
-    let q = quads.iter().find(|q| q.uv.contains(pos2((x + 0.5) / wide, (y + 0.5) / high)))?;
-    let by = [q.rect.width() / (q.uv.width() * wide), q.rect.height() / (q.uv.height() * high)];
-    Some((pos2(q.rect.min.x + (x - q.uv.min.x * wide) * by[0], q.rect.min.y + (y - q.uv.min.y * high) * by[1]), by))
+/// A part as it is drawn: the pieces of its picture of `size` pixels, and how many points one pixel is.
+struct Ground<'a> {
+    quads: &'a [SliceQuad],
+    size: [u32; 2],
+    pixel: f32,
 }
 
-/// Where a film is whose place in a picture of `size` pixels is `at`, and what it shows of its sheet. The piece of the
-/// part in which it begins says where; it may go on past that piece, up to the end of the part's `rect`.
-fn laid(quads: &[SliceQuad], size: [u32; 2], at: [f32; 4], rect: Rect, from: [f32; 2], cell: [f32; 2], sheet: egui::Vec2) -> Option<(Rect, Rect)> {
-    let [x, y, w, h] = at;
-    let (min, by) = ground(quads, size, x, y)?;
-    let whole = Rect::from_min_size(min, egui::vec2(w * by[0], h * by[1]));
-    let seen = whole.intersect(rect);
-    if !seen.is_positive() {
-        return None;
+impl Ground<'_> {
+    /// Where the pixel `x`, `y` of the picture is.
+    fn at(&self, x: f32, y: f32) -> Option<egui::Pos2> {
+        let (wide, high) = (self.size[0].max(1) as f32, self.size[1].max(1) as f32);
+        let q = self.quads.iter().find(|q| q.uv.contains(pos2((x + 0.5) / wide, (y + 0.5) / high)))?;
+        let along = |v: f32, uv: [f32; 2], to: [f32; 2]| to[0] + (v - uv[0]) * (to[1] - to[0]) / (uv[1] - uv[0]);
+        Some(pos2(along(x / wide, [q.uv.min.x, q.uv.max.x], [q.rect.min.x, q.rect.max.x]), along(y / high, [q.uv.min.y, q.uv.max.y], [q.rect.min.y, q.rect.max.y])))
     }
-    let uv = |p: egui::Pos2| pos2(((p.x - whole.min.x) / whole.width() * cell[0] + from[0]) / sheet.x, ((p.y - whole.min.y) / whole.height() * cell[1] + from[1]) / sheet.y);
-    Some((seen, Rect::from_min_max(uv(seen.min), uv(seen.max))))
+
+    /// Where a film is whose place in the picture is `at`, and what it shows of its sheet. The piece of the part in which it
+    /// begins says where; it may go on past that piece, up to the end of the part's `rect`.
+    fn laid(&self, at: [f32; 4], rect: Rect, from: [f32; 2], cell: [f32; 2], sheet: egui::Vec2) -> Option<(Rect, Rect)> {
+        let [x, y, w, h] = at;
+        let whole = Rect::from_min_size(self.at(x, y)?, egui::vec2(w * self.pixel, h * self.pixel));
+        let seen = whole.intersect(rect);
+        if !seen.is_positive() {
+            return None;
+        }
+        let uv = |p: egui::Pos2| pos2(((p.x - whole.min.x) / whole.width() * cell[0] + from[0]) / sheet.x, ((p.y - whole.min.y) / whole.height() * cell[1] + from[1]) / sheet.y);
+        Some((seen, Rect::from_min_max(uv(seen.min), uv(seen.max))))
+    }
 }
 
 impl Piece {
     /// Adds it to `mesh` as it is at `t` seconds. It lies on the ground where its way begins.
-    fn put(&self, t: f64, quads: &[SliceQuad], size: [u32; 2], sheet: egui::Vec2, mesh: &mut Mesh) {
+    fn put(&self, t: f64, ground: &Ground, sheet: egui::Vec2, mesh: &mut Mesh) {
         let step = (t.max(0.0) * f64::from(self.rate)) as usize;
         let now = self.path.get(step % self.path.len().max(1)).copied().flatten();
         let (Some([x, y, turn, wide, high]), Some([x0, y0, ..])) = (now, self.path.iter().copied().flatten().next()) else { return };
-        let Some((from, by)) = ground(quads, size, x0, y0) else { return };
-        let middle = pos2(from.x + (x - x0) * by[0], from.y + (y - y0) * by[1]);
+        let Some(from) = ground.at(x0, y0) else { return };
+        let middle = pos2(from.x + (x - x0) * ground.pixel, from.y + (y - y0) * ground.pixel);
+        let one = self.scale * ground.pixel;
         let (sin, cos) = turn.to_radians().sin_cos();
         let first = mesh.vertices.len() as u32;
         for [across, down] in [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]] {
-            let off = [(across - 0.5) * self.size[0] * wide * self.scale * by[0], (down - 0.5) * self.size[1] * high * self.scale * by[1]];
+            let off = [(across - 0.5) * self.size[0] * wide * one, (down - 0.5) * self.size[1] * high * one];
             let u = if self.flip { 1.0 - across } else { across };
             let pos = pos2(middle.x + off[0] * cos - off[1] * sin, middle.y + off[0] * sin + off[1] * cos);
             let uv = pos2((self.from[0] + u * self.size[0]) / sheet.x, (self.from[1] + down * self.size[1]) / sheet.y);
@@ -439,10 +449,15 @@ mod tests {
         let quad = |r: [f32; 4], u: [f32; 4]| SliceQuad { rect: Rect::from_min_max(pos2(r[0], r[1]), pos2(r[2], r[3])), uv: Rect::from_min_max(pos2(u[0], u[1]), pos2(u[2], u[3])) };
         let quads = [quad([0.0, 0.0, 150.0, 40.0], [0.0, 0.0, 0.5, 0.4]), quad([150.0, 0.0, 200.0, 40.0], [0.5, 0.0, 1.0, 0.4]), quad([150.0, 40.0, 200.0, 90.0], [0.5, 0.4, 1.0, 1.0])];
         let rect = Rect::from_min_max(pos2(0.0, 0.0), pos2(200.0, 90.0));
-        let (seen, uv) = laid(&quads, [100, 100], [60.0, 20.0, 10.0, 140.0], rect, [0.0, 0.0], [10.0, 140.0], egui::vec2(20.0, 140.0)).unwrap();
+        let ground = Ground { quads: &quads, size: [100, 100], pixel: 1.0 };
+        let (seen, uv) = ground.laid([60.0, 20.0, 10.0, 140.0], rect, [0.0, 0.0], [10.0, 140.0], egui::vec2(20.0, 140.0)).unwrap();
         assert_eq!(seen, Rect::from_min_max(pos2(160.0, 20.0), pos2(170.0, 90.0)));
         assert!((uv.min - pos2(0.0, 0.0)).length() < 1e-5 && (uv.max - pos2(0.5, 0.5)).length() < 1e-5, "{uv:?}");
-        assert_eq!(laid(&quads, [100, 100], [60.0, 120.0, 10.0, 10.0], rect, [0.0, 0.0], [10.0, 10.0], egui::vec2(20.0, 20.0)), None);
+        assert_eq!(ground.laid([60.0, 120.0, 10.0, 10.0], rect, [0.0, 0.0], [10.0, 10.0], egui::vec2(20.0, 20.0)), None);
+        // A thin edge drawn on whole pixels of the screen is a little too wide or too narrow: that says nothing about the film.
+        let quads = [quad([0.0, 0.0, 200.0, 7.0], [0.0, 0.0, 1.0, 0.08])];
+        let (seen, _) = Ground { quads: &quads, size: [100, 100], pixel: 1.0 }.laid([10.0, 0.0, 10.0, 90.0], rect, [0.0, 0.0], [10.0, 90.0], egui::vec2(10.0, 90.0)).unwrap();
+        assert_eq!(seen.height(), 90.0);
     }
 
     #[test]
@@ -452,7 +467,7 @@ mod tests {
         let p = piece(vec![Some([20.0, 40.0, 0.0, 1.0, 1.0]), Some([20.0, 140.0, 90.0, 1.0, 1.0]), None]);
         let at = |t: f64| {
             let mut mesh = Mesh::default();
-            p.put(t, &quads, [200, 100], egui::vec2(40.0, 20.0), &mut mesh);
+            p.put(t, &Ground { quads: &quads, size: [200, 100], pixel: 0.5 }, egui::vec2(40.0, 20.0), &mut mesh);
             mesh.vertices
         };
         let near = |a: egui::Pos2, x: f32, y: f32| assert!((a - pos2(x, y)).length() < 1e-3, "{a:?} for {x}, {y}");
@@ -467,7 +482,7 @@ mod tests {
         near(v[0].pos, 115.0, 67.5);
         near(v[2].pos, 105.0, 72.5);
         assert!(at(0.11).is_empty() && at(0.16).len() == 4 && Mesh::default().vertices.is_empty());
-        piece(Vec::new()).put(1.0, &quads, [200, 100], egui::vec2(40.0, 20.0), &mut Mesh::default());
+        piece(Vec::new()).put(1.0, &Ground { quads: &quads, size: [200, 100], pixel: 0.5 }, egui::vec2(40.0, 20.0), &mut Mesh::default());
     }
 
     #[test]

@@ -81,6 +81,14 @@ case ${1:-} in
         b=$(awk "{print \$14+\$15}" "/proc/$p/stat"); echo "cpu in 13 s with the lights: $((b - a)) hundredths of a second"
         import -window root "$OUT.png"
         kill "$p" "$wm"; wait "$p" 2>/dev/null; true' > "out/lights-$s.log" 2>&1
+      # On a screen that shows everything a tenth larger, where nothing falls on whole pixels.
+      [ "$s" != mutagen ] || for z in 1.1 1.5; do
+        h=$(home "lights-$s-scaled" phosphor "$s")
+        NVFOREVER_HOME="$h" NVF_LAUNCHER_PAGE=home WINIT_X11_SCALE_FACTOR=$z APP="$BIN" OUT="$PWD/out/lights-$s-scaled-$z" timeout 60 xvfb-run -a -s "-screen 0 1900x1240x24" bash -c '
+          openbox --sm-disable & wm=$!; sleep 2; "$APP" & p=$!; sleep 9; W=$(xdotool search --onlyvisible --name "NVForever Launcher" | tail -n 1)
+          xdotool windowmove "$W" 0 0; xdotool windowfocus "$W"; sleep 3; import -window root "$OUT.png"; kill "$p" "$wm"; wait "$p" 2>/dev/null; true' > "out/lights-$s-scaled-$z.log" 2>&1
+        if [ -s "out/lights-$s-scaled-$z.png" ]; then say "lights $s at $z: ok"; else say "lights $s at $z: FAILED"; fi
+      done
       if [ -s "out/lights-$s.mp4" ]; then say "lights $s: ok, $(grep cpu "out/lights-$s.log")"; else say "lights $s: FAILED"; tail -n 5 "out/lights-$s.log"; fi
     done
     ;;
