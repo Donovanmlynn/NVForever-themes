@@ -1,0 +1,125 @@
+name: window-bar-check
+# Throwaway, on this fork only: tries the launcher's own window frame with its tests, with a real mouse under a real
+# window manager and in pictures, by itself and together with this fork's other launcher work, and builds the launcher
+# for Windows to try by hand. Not part of any pull request; the check/ branches go afterwards.
+on:
+  push:
+    branches: ["check/window-bar"]
+permissions:
+  contents: read
+env:
+  ALONE: "b568592ef072d0ad8e6c974b0c0e255aef637f56" # the window frame's own commit
+  TOGETHER: "7a2e6b926ab7dfcc72730bdf5779dfa1d17e37d5" # with this fork's other launcher work
+jobs:
+  linux:
+    name: ${{ matrix.what }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - what: lights
+            styles: mutagen atomic dusk roman frontier
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write # the results go to a branch of this fork
+    env:
+      STYLES: ${{ matrix.styles }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ matrix.what == 'alone' && env.ALONE || matrix.what == 'together' && env.TOGETHER || github.sha }}
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          path: .check
+          sparse-checkout: .github/window
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: "1.101.0"
+          components: clippy
+      - name: Linux libraries
+        run: |
+          bash .github/scripts/linux-libs.sh
+          sudo apt-get install -y xvfb xdotool openbox ffmpeg x11-utils x11-xserver-utils imagemagick libgl1-mesa-dri libegl1 libxkbcommon-x11-0
+      - name: Launcher tests and clippy
+        run: bash .check/.github/window/window-check.sh checks
+      - name: A real mouse on the frame
+        if: matrix.what != 'lights'
+        run: bash .check/.github/window/window-check.sh mouse
+      - name: Real pictures
+        if: matrix.what != 'lights'
+        run: bash .check/.github/window/window-check.sh pictures
+      - name: The lights, filmed
+        if: matrix.what == 'lights'
+        run: bash .check/.github/window/window-check.sh lights
+      - name: Keep the results on a branch of this fork
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          WHAT: ${{ matrix.what }}
+        run: |
+          mkdir -p out && cd out && echo "commit $SHA, $WHAT" >> summary.txt
+          git init -q -b results && git add -A
+          git -c user.name=window-check -c user.email=window-check@users.noreply.github.com commit -q -m "Results of the check run (throwaway)"
+          git push -q -f "https://x-access-token:$TOKEN@github.com/$REPO" "results:refs/heads/check/window-bar-$WHAT-results"
+      - name: Verdict
+        run: bash .check/.github/window/window-check.sh verdict
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write # the results go to a branch of this fork
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: "1.101.0"
+          components: clippy
+      - name: Build the launcher
+        run: cargo build --release --locked -p nvf-launcher
+      # Under a name of its own it does not become the program that opens NVForever's links, and with a folder of
+      # its own it leaves the settings and mods of the NVForever that is installed alone.
+      - name: Pack it to try
+        run: |
+          mkdir -p try/settings
+          cp target/release/nvforever-launcher.exe try/launcher-preview.exe
+          printf '%s\r\n' '@echo off' 'rem Opens this launcher with a settings folder of its own, beside this file. Your installed NVForever is not touched.' 'set "NVFOREVER_HOME=%~dp0settings"' 'start "" "%~dp0launcher-preview.exe"' > "try/START HERE.cmd"
+          printf '%s\r\n' '[Launcher]' 'IntroSeen=1' 'Theme=mojave' 'Style=mutagen' > try/settings/NVForever.ini
+          ls -la try try/settings
+      - uses: actions/upload-artifact@v7
+        with:
+          name: launcher-preview-windows
+          path: try
+          if-no-files-found: error
+          retention-days: 30
+      - name: The launcher's tests and clippy on Windows
+        run: |
+          mkdir -p out
+          for what in together alone; do
+            # The pull request's own commit, without this fork's other work.
+            if [ "$what" = alone ]; then git fetch -q --depth 1 origin "$ALONE" && git checkout -q -f "$ALONE"; fi
+            if cargo test --release --locked -p nvf-launcher > "out/windows-tests-$what.txt" 2>&1; then echo "windows tests, $what: ok"; else echo "windows tests, $what: FAILED"; fi | tee -a out/summary.txt
+            if cargo clippy --release --locked -p nvf-launcher --all-targets -- -D warnings > "out/windows-clippy-$what.txt" 2>&1; then echo "windows clippy, $what: ok"; else echo "windows clippy, $what: FAILED"; fi | tee -a out/summary.txt
+            tail -n 20 "out/windows-tests-$what.txt"
+          done
+      - name: Keep the results on a branch of this fork
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          mkdir -p out && cd out && echo "commit $SHA, windows" >> summary.txt
+          git init -q -b results && git add -A
+          git -c user.name=window-check -c user.email=window-check@users.noreply.github.com commit -q -m "Results of the check run (throwaway)"
+          git push -q -f "https://x-access-token:$TOKEN@github.com/$REPO" results:refs/heads/check/window-bar-windows-results
