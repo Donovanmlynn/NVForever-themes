@@ -1,0 +1,9 @@
+[1m[92m   Compiling[0m nvf-launcher v0.10.1 (/home/runner/work/NVForever-themes/NVForever-themes/crates/nvf-launcher)
+[1m[92m    Finished[0m `release` profile [optimized + debuginfo] target(s) in 1m 16s
+[1m[92m     Running[0m unittests src/lib.rs (target/release/build/nvf-launcher/528ddb4d8a82e6a5/out/nvf_launcher-528ddb4d8a82e6a5)
+
+running 1 test
+test custom_theme::tests::write_sample_themes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 808 filtered out; finished in 0.00s
+

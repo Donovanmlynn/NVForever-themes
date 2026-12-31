@@ -1,0 +1,30 @@
+launcher-tests: ok (306 s)
+launcher-clippy: ok (41 s)
+launcher-mobile: ok (5 s)
+workspace-compiles: ok (168 s)
+launcher-build: ok (51 s)
+sample-themes: ok (77 s)
+launcher-build-small: ok (49 s)
+picture mojave-game: ok
+picture mojave-home: ok
+picture mojave-settings: ok
+picture mojave-mods: ok
+picture mojave-coop: ok
+picture mojave-benchmark: ok
+picture mojave-codemods: ok
+picture light-codemods: ok
+picture phosphor-home: ok
+picture light-home-news: ok
+picture classic-game: ok
+picture phosphor-game: ok
+picture light-game: ok
+picture light-home: ok
+picture light-settings: ok
+picture mojave-game-2x: ok
+picture mojave-game-small: ok
+picture light-game-small: ok
+picture mojave-menu: ok
+picture light-menu: ok
+picture mojave-point-play: ok
+picture mojave-point-tab: ok
+commit a65c71c0344a968ce65717f472f806ba8b79b06d
