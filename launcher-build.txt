@@ -1,0 +1,4 @@
+[1m[92m   Compiling[0m lzma-rust2 v0.27.0
+[1m[92m   Compiling[0m sevenz-rust2 v0.30.0
+[1m[92m   Compiling[0m nvf-launcher v0.10.1 (/home/runner/work/NVForever-themes/NVForever-themes/crates/nvf-launcher)
+[1m[92m    Finished[0m `release` profile [optimized + debuginfo] target(s) in 31.36s

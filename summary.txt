@@ -1,0 +1,28 @@
+launcher-tests: ok (186 s)
+launcher-clippy: ok (25 s)
+launcher-mobile: ok (3 s)
+workspace-compiles: ok (103 s)
+launcher-build: ok (32 s)
+a real mouse on the frame: 48 things ok, 0 not
+sample-themes: ok (0 s)
+pictures plain-classic: ok
+pictures plain-mojave: ok
+pictures plain-phosphor: ok
+pictures plain-light: ok
+pictures riveted: ok
+pictures riveted-light: ok
+pictures atomic: ok
+pictures atomic-light: ok
+pictures dusk: ok
+pictures dusk-light: ok
+pictures roman: ok
+pictures roman-light: ok
+pictures frontier: ok
+pictures frontier-light: ok
+pictures plain-update: ok
+pictures riveted-update: ok
+pictures atomic-update: ok
+pictures dusk-update: ok
+pictures roman-update: ok
+pictures frontier-update: ok
+commit d5abc1362bd581035d4d03611174450eaf15700d, together
