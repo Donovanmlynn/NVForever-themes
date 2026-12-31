@@ -4,6 +4,7 @@
 //! fills the screen, and the window's edges resize it. The system still does the moving and the resizing, so
 //! a window dragged to the side of the screen should snap there as before [hypothesis].
 
+use crate::motion;
 use crate::theme::{self, Kind};
 use eframe::egui::viewport::ResizeDirection;
 use eframe::egui::{self, pos2, vec2, Color32, CursorIcon, Event, Id, LayerId, Modifiers, Order, PointerButton, Pos2, RawInput, Rect, Response, Sense, Shape, Stroke, StrokeKind, Ui, UiBuilder, Vec2, ViewportCommand};
@@ -123,9 +124,14 @@ fn button(ui: &mut Ui, act: Act, full: bool) -> Response {
     // A pull is the button's as well: under a button that only takes clicks it would move the window.
     let r = place(ui, Id::unique(("window-button", act)), at, Sense::click_and_drag());
     let (plate, ink) = theme::label_on(ui, Kind::Regular, false, [(p.button, p.text); 2]);
-    if !theme::paint_look(ui, Kind::Regular, rect, &r, plate, ink) {
-        let v = *ui.style().interact(&r);
-        ui.painter().rect(rect.expand(v.expansion), v.corner_radius, v.weak_bg_fill, v.bg_stroke, StrokeKind::Inside);
+    let m = motion::of(ui, &r, false);
+    let drawn = rect.expand(m.reach(ui.pixels_per_point()));
+    if !theme::paint_look(ui, Kind::Regular, drawn, &r, m, plate, ink) {
+        // egui draws one that has the keyboard's focus as if it were pressed.
+        let w = &ui.visuals().widgets;
+        let [rest, lit, down] = [&w.inactive, &w.hovered, &w.active].map(|v| [v.weak_bg_fill, v.bg_stroke.color]);
+        let now = |i: usize| if r.has_focus() { down[i] } else { rest[i].lerp_to_gamma(lit[i], m.lit).lerp_to_gamma(down[i], m.sunk) };
+        ui.painter().rect(drawn, w.inactive.corner_radius, now(0), Stroke::new(1.0, now(1)), StrokeKind::Inside);
     }
     sign(ui, act, full, rect.center(), ink);
     r.on_hover_text(match act {

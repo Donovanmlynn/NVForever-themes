@@ -1,11 +1,11 @@
 {
   "format": 1,
   "author": "Certified Unlucky",
-  "metrics": {"top_bar_height": 72, "content_margin": 16, "card_margin": 14, "side_bar_margin": 12, "bottom_bar_height": 56, "bottom_bar_padding": 4, "warning_padding": 6, "theme_box_end": 292},
+  "metrics": {"top_bar_height": 72, "content_margin": 16, "card_margin": 14, "side_bar_margin": 12, "bottom_bar_height": 56, "bottom_bar_padding": 4, "warning_padding": 6},
   "ink": {"text": "#2E2110", "weak": "#443419", "accent": "#573710", "good": "#24441A", "bad": "#741A10", "plate": "#F0E6D0"},
   "blend": {"paper": "#F4E8D0", "accent": "#7A5A1E", "play": {"light": 0.8}, "shade": [18, 16]},
-  "top_bar": {"file": "top_bar.webp", "insets": [800, 10, 644, 122], "edge": "repeat", "text": [28, 20, 1260, 14], "density": 2},
-  "top_bar_centre": {"file": "top_bar_centre.webp", "density": 2},
+  "top_bar": {"file": "top_bar.webp", "insets": [800, 10, 940, 122], "edge": "repeat", "text": [28, 20, 1628, 14], "density": 2},
+  "top_bar_centre": {"file": "top_bar_centre.webp", "density": 2, "clear": true},
   "top_bar_readout": {"file": "top_bar_readout.webp", "insets": [68, 20, 68, 24], "text": [66, 16, 66, 20], "density": 2},
   "side_bar": {"file": "side_bar.webp", "insets": [20, 40, 20, 260], "edge": "repeat", "density": 2},
   "bottom_bar": {"file": "bottom_bar.webp", "insets": [40, 20, 800, 12], "edge": "repeat", "text": [20, 22, 20, 12], "density": 2},
@@ -30,6 +30,6 @@
     "benchmark": {"file": "icon_benchmark.webp", "density": 2, "selected": {"file": "icon_benchmark_open.webp", "density": 2}},
     "website": {"file": "icon_website.webp", "density": 2},
     "github": {"file": "icon_github.webp", "density": 2},
-    "introduction": {"file": "icon_introduction.webp", "density": 2, "selected": {"file": "icon_introduction_open.webp", "density": 2}}
+    "introduction": {"file": "icon_introduction.webp", "density": 2, "selected": {"file": "icon_introduction_open.webp", "density": 2}}, "folder": {"file": "icon_folder.webp", "density": 2}
   }
 }

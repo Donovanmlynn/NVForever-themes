@@ -173,6 +173,7 @@ jobs:
             ':(exclude)crates/nvf-launcher/skins/frontier/icon_code_mods_open.webp' \
             ':(exclude)crates/nvf-launcher/skins/frontier/icon_coop.webp' \
             ':(exclude)crates/nvf-launcher/skins/frontier/icon_coop_open.webp' \
+            ':(exclude)crates/nvf-launcher/skins/frontier/icon_folder.webp' \
             ':(exclude)crates/nvf-launcher/skins/frontier/icon_game.webp' \
             ':(exclude)crates/nvf-launcher/skins/frontier/icon_game_open.webp' \
             ':(exclude)crates/nvf-launcher/skins/frontier/icon_github.webp' \
@@ -234,6 +235,7 @@ jobs:
             ':(exclude)crates/nvf-launcher/skins/roman/icon_code_mods_open.webp' \
             ':(exclude)crates/nvf-launcher/skins/roman/icon_coop.webp' \
             ':(exclude)crates/nvf-launcher/skins/roman/icon_coop_open.webp' \
+            ':(exclude)crates/nvf-launcher/skins/roman/icon_folder.webp' \
             ':(exclude)crates/nvf-launcher/skins/roman/icon_game.webp' \
             ':(exclude)crates/nvf-launcher/skins/roman/icon_game_open.webp' \
             ':(exclude)crates/nvf-launcher/skins/roman/icon_github.webp' \
