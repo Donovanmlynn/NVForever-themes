@@ -7,7 +7,7 @@
 1. Copy this text with the copy icon at the top right of the box.
 2. Open [pull request #10979](https://github.com/Forever-Engine/NVForever/pull/10979), tap **···** on your first post and pick **Edit**.
 3. Delete the old text and paste the new one.
-4. Scroll down and tap the green **Update comment** button. Without it nothing is saved.
+4. Scroll down below the text and tap the green button (**Update comment** or **Save**). Without it nothing is saved.
 
 ```markdown
 Fixes #10977
