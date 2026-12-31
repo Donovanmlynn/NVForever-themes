@@ -1,0 +1,21 @@
+launcher-tests: FAILED (319 s)
+launcher-clippy: ok (44 s)
+launcher-mobile: ok (5 s)
+workspace-compiles: ok (179 s)
+launcher-build: ok (54 s)
+sample-themes: ok (0 s)
+lights mutagen over a light theme: ok
+lights mutagen at 1.1: ok
+lights mutagen at 1.5: ok
+lights mutagen: ok, cpu in 13 s with the lights: 4052 hundredths of a second
+lights atomic over a light theme: ok
+lights atomic: ok, cpu in 13 s with the lights: 4056 hundredths of a second
+lights dusk over a light theme: ok
+lights dusk: ok, cpu in 13 s with the lights: 4200 hundredths of a second
+lights roman over a light theme: ok
+lights roman: ok, cpu in 13 s with the lights: 4048 hundredths of a second
+lights frontier over a light theme: ok
+lights frontier: ok, cpu in 13 s with the lights: 4076 hundredths of a second
+moving scanlines, phosphor: ok
+moving scanlines, mojave: ok
+commit f644cc0f6da159a4d4ee5fcfd22444b74c99db27, lights

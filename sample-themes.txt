@@ -1,0 +1,8 @@
+[1m[92m    Finished[0m `release` profile [optimized + debuginfo] target(s) in 0.20s
+[1m[92m     Running[0m unittests src/lib.rs (target/release/build/nvf-launcher/9fac0506acc286a7/out/nvf_launcher-9fac0506acc286a7)
+
+running 1 test
+test custom_theme::tests::write_sample_themes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 844 filtered out; finished in 0.00s
+
