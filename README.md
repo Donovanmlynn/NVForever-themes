@@ -135,14 +135,41 @@ See [CONTRIBUTING.md](https://github.com/LootJunkieAzza/NVForever/blob/main/CONT
 
 ## Once Discord has settled who builds the new window
 
-Not ready yet: the theme picker is moving to the top right. The form comes back here with new screenshots.
+[Open the filled-in form](https://github.com/Forever-Engine/NVForever/issues/new?template=5-feature.yml&title=%5BFeature%5D+Launcher:+its+own+window+frame,+with+the+theme+picker+beside+its+buttons&what=The+launcher%27s+window+would+lose+the+system%27s+title+bar+and+border+and+draw+its+frame+itself.+Minimise,+Maximise+and+Close+would+stand+at+the+right+end+of+the+top+bar,+and+the+theme+picker+beside+them,+where+%22Open+folder%22+is+now.+%22Open+folder%22+would+become+the+last+entry+of+the+side+bar.+The+idea+came+up+on+Discord.%0A%0A!%5BThe+five+styles+and+Mojave+amber+without+one%5D(https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/f61c518ac85e08cc38f66b3662d9991528d3e2ff/real/window-styles.png)%0A%0A!%5BThe+base+themes+and+a+light+one%5D(https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/f61c518ac85e08cc38f66b3662d9991528d3e2ff/real/window-themes.png)%0A%0AThese+are+screenshots+of+the+real+launcher+on+Linux.+Two+of+the+five+styles+are+my+open+pull+requests,+%2310978+and+%2310979.%0A%0A**How+it+works**%0A%0A-+The+three+buttons+wear+the+look+of+the+theme+or+the+style+in+use.+The+theme+picker+is+as+high+as+they+are.%0A-+The+top+bar+moves+the+window,+and+a+double+click+on+it+fills+the+screen.+The+window%27s+edges+resize+it.%0A-+All+of+that+still+works+while+a+dialog+is+open.%0A-+Without+a+style,+a+line+in+the+theme%27s+colour+goes+round+the+window.%0A-+Desert+Dusk%27s+top+bar+gets+a+new+picture,+because+its+frame+for+the+theme+picker+moves+to+the+right+end.+Every+built-in+style+gets+an+icon+for+%22Open+folder%22.+All+eleven+entries+of+the+side+bar+still+fit+in+the+smallest+window.%0A%0A**What+it+costs**%0A%0A-+On+Windows+11,+the+layouts+that+show+up+over+Maximise.%0A-+The+menu+on+a+right+click+on+the+title+bar.+winit+can+bring+it+back+on+Windows+(%60show_window_menu%60)+if+anyone+misses+it.%0A%0AmacOS+keeps+the+system%27s+frame,+because+winit+can%27t+resize+a+window+without+one+there.%0A%0A**For+the+launcher%27s+owner+to+agree:**+the+theme+picker+leaves+its+place+under+the+launcher%27s+name,+%22Open+folder%22+goes+under+Introduction,+and+there%27s+no+switch+back+to+the+system%27s+frame.+I+can+add+one+if+you+want+it.%0A%0AI%27m+Certified+Unlucky,+the+artist+of+the+built-in+styles.+I%27m+taking+this+one+myself,+working+with+an+AI+assistant+(Claude),+which+wrote+the+code.+AGENTS.md+keeps+AI+sessions+off+issues+labelled+%60human+contributor%60,+so+this+one+shouldn%27t+get+that+label.+A+draft+pull+request+will+follow.%0A%0ADone+looks+like:+on+Windows+and+Linux+the+window+moves,+resizes,+fills+the+screen+and+closes+as+before,+the+theme+picker+works+in+its+new+place,+it+looks+right+in+every+theme+and+style,+and+the+launcher%27s+tests+pass.&why=The+system%27s+title+bar+and+border+sit+around+every+theme+and+style+and+match+none+of+them.+Without+them+the+art+goes+to+the+window%27s+edge.), pick **Other** under "Kind" and submit.
+
+## If you like the lights
+
+Post this as a comment on [issue #9517](https://github.com/Forever-Engine/NVForever/issues/9517). It answers MrWomp and asks the maintainer whether this much movement is all right.
+
+```markdown
+@MrWomp Thanks, and no need to hurry. I'll bring the fire and the windpump in a pull request after yours.
+
+I'd like to bring one more thing the same way: lights for two styles that are already in the launcher.
+
+- **Desert Dusk:** the bulbs run like a motel sign, a neon tube stutters now and then, the lamps in the console switch on and off, and one light walks along the bottom row.
+- **Atomic Radio:** every few seconds a wave of light runs through the tubes, from the middle outwards.
+
+![Desert Dusk's lights](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/f61c518ac85e08cc38f66b3662d9991528d3e2ff/real/lights-desert-dusk.gif)
+
+![Atomic Radio's tubes](https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/f61c518ac85e08cc38f66b3662d9991528d3e2ff/real/lights-atomic-radio.gif)
+
+This is the real launcher, from a try-out on my fork. Nothing of it is in a pull request. No lamp dips more than twice in a second, and at rest every light is on, as today.
+
+It needs something #10888 doesn't have: a brightness curve for each lamp. The part is drawn as it looks unlit, and each lamp's light is added from one small sheet, so a brighter bulb also lights up the metal around it. For both styles together that's 82 KB of pictures, 1.1 MB of textures and 28 KB of curves.
+
+While they play, the window is drawn 20 times a second. On GitHub's Linux machine, which has no graphics card, that took about three processor cores, so there your governor would have to stop it. I haven't measured it on a real graphics card yet.
+
+For the maintainer: is that much movement all right in the built-in styles?
+
+I work with an AI assistant (Claude), which made the lights and wrote the try-out.
+```
 
 ## Already posted
 
 - **Roman Crimson**: [issue #10971](https://github.com/Forever-Engine/NVForever/issues/10971), [pull request #10978](https://github.com/Forever-Engine/NVForever/pull/10978)
 - **Frontier Tan**: [issue #10977](https://github.com/Forever-Engine/NVForever/issues/10977), [pull request #10979](https://github.com/Forever-Engine/NVForever/pull/10979)
 - **Hover effects**: [issue #11005](https://github.com/Forever-Engine/NVForever/issues/11005)
-- **The fire and the windpump**: comment on [issue #9517](https://github.com/Forever-Engine/NVForever/issues/9517)
+- **The fire and the windpump**: comment on [issue #9517](https://github.com/Forever-Engine/NVForever/issues/9517). MrWomp would like them in a pull request of yours, after his own ([#10888](https://github.com/Forever-Engine/NVForever/pull/10888)) has gone in.
 
 ## The real launcher
 
@@ -152,6 +179,20 @@ Screenshots and films from the test runs on this fork (Linux).
 |---|---|---|
 | Roman Crimson | ![Settings in Roman Crimson](real/roman-mojave-settings.png) | ![Settings in Roman Crimson over a light theme](real/roman-light-settings.png) |
 | Frontier Tan | ![Settings in Frontier Tan](real/frontier-mojave-settings.png) | ![Settings in Frontier Tan over a light theme](real/frontier-light-settings.png) |
+
+![The window without the system's border, in every style](real/window-styles.png)
+
+![The window without the system's border, in the base themes](real/window-themes.png)
+
+![A mouse moving, filling and resizing the new window](real/window-real-mouse.gif)
+
+![Desert Dusk with its lights on](real/lights-desert-dusk.gif)
+
+![Atomic Radio with its tubes on](real/lights-atomic-radio.gif)
+
+![Roman Crimson's fire](real/fire-roman-crimson.gif)
+
+![Frontier Tan's windpump](real/windpump-frontier-tan.gif)
 
 ![Hover effects without a style](real/hover-real-plain-mojave.gif)
 
