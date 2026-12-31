@@ -337,7 +337,8 @@ number, recorded in `NVForever.ini` (`[Launcher] ThemeUpdateSeen=<folder>@<forma
     button-picture plate" row) over the darkest and the brightest colour the picture can show, tint
     included, and on the plate's side of the label's brightness. If the picture is already easy to read on
     there is no plate. The same bounds as phase 2's floor (`theme_picture::Range`), worked out
-    over `bg`, `panel` and `card`, since a button also stands on a card.
+    over `bg`, `panel` and `card`, since a button also stands on a card. From one state to the next the
+    pictures and the tints fade over each other in a moment (launcher.md, "Under the mouse").
   - A theme with no button pictures draws exactly as before (a test compares the shapes with egui's own
     button).
 - **Window icon** (built, #7134): theme.json's `icon` is `{ "file", "copied" }` (file `icon.<ext>`,
