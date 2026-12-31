@@ -1,0 +1,53 @@
+Openbox-Message: Unable to find a valid menu file "/var/lib/openbox/debian-menu.xml"
+ok it opens at its usual size: 1180 760
+WM_CLASS(STRING) = "", "io.github.lootjunkieazza.NVForever"
+_MOTIF_WM_HINTS(_MOTIF_WM_HINTS) = 0x2, 0x0, 0x0, 0x0, 0x0
+_NET_FRAME_EXTENTS(CARDINAL) = 0, 0, 0, 0
+ok no frame of the system's
+ok it can be put somewhere: 200 110 1180 760
+ok the bar moves the window: 284 166 1180 760
+ok the first click after that counts: full
+ok and so does the next: free
+ok the page does not: 200 110 1180 760
+ok one click on the bar does nothing: 200 110 1180 760
+ok a double click fills the screen: full
+ok all of it: 0 0 1600 1000
+ok a full window has no edge to pull: 0 0 1600 1000
+ok a double click puts it back: free
+ok where it was: 200 110 1180 760
+ok Maximise fills the screen: full
+ok Restore, pressed at the very top of the screen, puts it back: free
+ok where it was: 200 110 1180 760
+ok Minimise puts it away
+XGetWindowProperty[_NET_ACTIVE_WINDOW] failed (code=1)
+ok and it comes back
+ok pulling away from button 28 does nothing: 200 110 1180 760
+ok it is still free: free
+ok pulling away from button 64 does nothing: 200 110 1180 760
+ok it is still free: free
+ok pulling away from button 100 does nothing: 200 110 1180 760
+ok it is still free: free
+ok and it still runs: runs
+ok right edge: 200 110 1240 760
+ok left edge: 150 110 1230 760
+ok lower edge: 200 110 1180 800
+ok upper edge: 200 70 1180 800
+ok lower-right edge: 200 110 1230 790
+ok lower-left edge: 150 110 1230 790
+ok upper-right edge: 200 80 1230 790
+ok upper-left edge: 150 80 1230 790
+ok the first click after a pull at an edge counts: full
+ok it gets no smaller than its least size: 900 560
+ok pulling on the theme picker does not move the window: 200 110 1180 760
+ok a theme is picked from it: phosphor
+ok and the one before again: mojave
+ok a double click on it does not fill the screen: free
+ok and the window still stands where it was: 200 110 1180 760
+ok Open folder opens NVForever's own: /home/runner/work/_temp/window/home-mouse
+ok the bar moves the window while a dialog is open: 284 166 1180 760
+ok Maximise works then too: full
+ok and Restore: free
+ok it runs until Close is pressed: runs
+ok Close closes it, with the dialog open: gone
+ok full again: full
+ok a click in the very corner of the screen closes it: gone
