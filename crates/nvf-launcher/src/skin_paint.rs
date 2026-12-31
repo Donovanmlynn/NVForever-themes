@@ -1872,6 +1872,30 @@ pub(crate) mod tests {
         }
     }
 
+    #[test]
+    fn roman_is_there() {
+        let s = skin::STYLES.iter().find(|s| s.id == "roman").expect("Roman Crimson is in the list");
+        assert_eq!((s.name, s.made_for, s.author().as_deref()), ("Roman Crimson", "mojave", Some("Certified Unlucky")));
+        let w = built_in("roman");
+        for key in [
+            "top_bar", "top_bar_readout", "side_bar", "selected_marker", "bottom_bar", "message_frame", "content_frame", "page_scene",
+            "card_frame", "text_box_frame", "heading_ornament", "section_ornament", "warning_plate",
+        ] {
+            assert!(w.art(key).is_some(), "{key}");
+        }
+        for key in crate::skin_geometry::ICON_KEYS {
+            assert!(w.icon(key, false).is_some(), "the icon {key}");
+        }
+        assert_ne!(w.icon("game", true).unwrap().texture.id(), w.icon("game", false).unwrap().texture.id(), "the open page's icon is lit");
+        assert!(w.looks.iter().all(|l| l.is_some()));
+        assert!(w.looks[2].unwrap().selected.is_some(), "the open page has a picture of its own");
+        assert!(w.play_mark, "Play keeps its triangle");
+        // A row of keys that repeats would lie over itself where its last one is cut.
+        assert_eq!(w.art("section_ornament").unwrap().cut.edge, EdgeMode::Stretch, "the Greek key keeps its length");
+        // Words end before the winged wreath, which is no ground for them.
+        assert!(w.art("top_bar").unwrap().cut.text.right > w.art("top_bar").unwrap().cut.insets.right);
+    }
+
     /// Over a light theme the style has to look good, not only readable: no pale boxes behind its words
     /// (the style's own words stand on its dark parts), the desert by day behind the page, and cards that
     /// let it through.
