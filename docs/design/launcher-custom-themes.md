@@ -367,10 +367,10 @@ number, recorded in `NVForever.ini` (`[Launcher] ThemeUpdateSeen=<folder>@<forma
 `[design]` (#6949). The launcher says "style"; the code says `skin`, since egui has a `Style` type.
 
 - **What it is:** a look, worn over the theme in use. One theme and at most one style are on at
-  the same time; picking one never changes the other's setting. Three are built in, *Riveted Metal*, *Atomic Radio* and
-  *Desert Dusk*, drawn after three mockups by **Certified Unlucky**. Players cannot add styles: `theme.json`
+  the same time; picking one never changes the other's setting. Four are built in, *Riveted Metal*, *Atomic Radio*,
+  *Desert Dusk* and *Mutagen Green*, drawn after four mockups by **Certified Unlucky**. Players cannot add styles: `theme.json`
   has no key for one. Without a style the launcher draws as before.
-- **Setting:** `[Launcher] Style=<id>` (`riveted`, `atomic`, `dusk`). Missing, empty or unknown means none, the
+- **Setting:** `[Launcher] Style=<id>` (`riveted`, `atomic`, `dusk`, `mutagen`). Missing, empty or unknown means none, the
   default. The dropdown lists the styles with a tick box each; clicking the ticked one turns it off. The hover
   text names the author and the theme the style was made to match.
 - **With a player-made theme:** its colours and window icon stay, its background and button pictures rest while
@@ -429,7 +429,9 @@ number, recorded in `NVForever.ini` (`[Launcher] ThemeUpdateSeen=<folder>@<forma
   measures the darkest and brightest colours of a picture where its words stand and puts a backing behind them,
   only as solid as they need. Where the theme's words would need so much of it that the picture is hidden, the
   style's `ink` is used, if that needs less. The scene behind the page is only as strong as the page's words
-  allow, and cards over it only as see-through. A theme whose own colours are unreadable is not rescued.
+  allow, and cards over it only as see-through. A page's frame that reaches in over the page, as the slime and the
+  hose of Mutagen Green do, is dark enough there for a dark theme's words, and its `light` twin pale enough for a
+  light one's; a test holds that. A theme whose own colours are unreadable is not rescued.
 - **Not dressed:** dialogs, menus, tooltips, scroll bars, the red and gold buttons, the rows of the mod
   list and the load order, the theme editor. The launcher's logo stays its own.
 - **The art is under `GPL-3.0-or-later`** (matching the project licence). `CREDITS` in each folder names Certified
@@ -465,7 +467,7 @@ may supply a heading font (TTF or OTF).
   `heading-font.ttf` or `.otf` with `copied: true`; replaced/removed launcher copies move to the bin via
   `files_to_bin`), and **Remove**. Simple mode shows a hint when a custom theme already carries a heading
   font.
-- **Bundled fonts (follow-up):** none are bundled with the three built-in styles yet. Any font later bundled
+- **Bundled fonts (follow-up):** none are bundled with the four built-in styles yet. Any font later bundled
   with a built-in style must be open-licensed (OFL or similar), sit beside its licence text, be registered in
   `tools/release/third_party_licenses.py` `NOTICES`, and credit its author in `CREDITS` and `LEGAL.md`.
 
