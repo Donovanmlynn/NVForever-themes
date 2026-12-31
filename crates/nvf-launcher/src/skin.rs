@@ -660,7 +660,11 @@ fn read(style: &BuiltIn, max_side: u32, p: &Palette) -> Option<Files> {
     let painter = blend.and_then(|b| b.painter(p));
     let mut pictures: Vec<(String, Decoded, bool)> = Vec::new();
     let mut parts = Vec::new();
+    let mut kept: Vec<String> = Vec::new();
     for (name, part) in file.pictures() {
+        if part.keep {
+            kept.push(name.clone());
+        }
         let known = pictures.iter().position(|(n, ..)| *n == part.file);
         let file = known.unwrap_or(pictures.len());
         if known.is_none() {
@@ -684,7 +688,6 @@ fn read(style: &BuiltIn, max_side: u32, p: &Palette) -> Option<Files> {
         let cut = Slice { size: [d.width, d.height], insets: part.insets, text, face: part.face.unwrap_or(text), corner: part.corner, density: part.density, edge: part.edge };
         parts.push((name, Read { file, cut, range: range_inside(d, text), part }));
     }
-    let kept: Vec<String> = file.pictures().into_iter().filter(|(_, part)| part.keep).map(|(name, _)| name).collect();
     let lights = crate::skin_lights::read(style.id, theme::dark_text(p), |part, d| {
         if let Some(painter) = &painter {
             painter.paint(if kept.iter().any(|name| name == part) { Role::Keep } else { role(part) }, d);
