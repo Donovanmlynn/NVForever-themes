@@ -47,6 +47,10 @@ Thanks for the review. Here's what was missing.
 I'm Certified Unlucky on Discord, and I've confirmed there that this account is mine.
 ```
 
+## Once Discord has settled who builds the new window
+
+[Open the filled-in form](https://github.com/Forever-Engine/NVForever/issues/new?template=5-feature.yml&title=%5BFeature%5D+Launcher:+its+own+window+frame,+and+Open+folder+in+the+side+bar&what=The+launcher%27s+window+would+lose+the+system%27s+title+bar+and+border+and+draw+its+frame+itself.+Minimise,+Maximise+and+Close+would+stand+at+the+right+end+of+the+top+bar,+where+%22Open+folder%22+is+now.+%22Open+folder%22+would+become+the+last+entry+of+the+side+bar.+The+idea+came+up+on+Discord.%0A%0A!%5BThe+five+styles+and+Mojave+amber+without+one%5D(https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/583147c94af931c3b5b13024b0b3b1d44a24c4df/real/window-styles.png)%0A%0A!%5BThe+base+themes+and+a+light+one%5D(https://raw.githubusercontent.com/Donovanmlynn/NVForever-themes/583147c94af931c3b5b13024b0b3b1d44a24c4df/real/window-themes.png)%0A%0AThese+are+screenshots+of+the+real+launcher+on+Linux.+Two+of+the+five+styles+are+my+open+pull+requests,+%2310978+and+%2310979.%0A%0A**How+it+works**%0A%0A-+The+three+buttons+wear+the+look+of+the+theme+or+the+style+in+use.+Together+they%27re+as+wide+as+%22Open+folder%22,+so+no+style%27s+top+bar+changes.%0A-+The+top+bar+moves+the+window,+and+a+double+click+on+it+fills+the+screen.+The+window%27s+edges+resize+it.%0A-+All+of+that+still+works+while+a+dialog+is+open.%0A-+Without+a+style,+a+line+in+the+theme%27s+colour+goes+round+the+window.%0A-+Every+built-in+style+gets+an+icon+for+%22Open+folder%22.+All+eleven+entries+of+the+side+bar+still+fit+in+the+smallest+window.%0A%0A**What+it+costs**%0A%0A-+On+Windows+11,+the+layouts+that+show+up+over+Maximise.%0A-+The+menu+on+a+right+click+on+the+title+bar.+winit+can+bring+it+back+on+Windows+(%60show_window_menu%60)+if+anyone+misses+it.%0A%0AmacOS+keeps+the+system%27s+frame,+because+winit+can%27t+resize+a+window+without+one+there.%0A%0A**For+the+launcher%27s+owner+to+agree:**+%22Open+folder%22+goes+under+Introduction,+and+there%27s+no+switch+back+to+the+system%27s+frame.+I+can+add+one+if+you+want+it.%0A%0AI%27m+Certified+Unlucky,+the+artist+of+the+built-in+styles.+I%27m+taking+this+one+myself,+working+with+an+AI+assistant+(Claude),+which+wrote+the+code.+AGENTS.md+keeps+AI+sessions+off+issues+labelled+%60human+contributor%60,+so+this+one+shouldn%27t+get+that+label.+A+draft+pull+request+will+follow.%0A%0ADone+looks+like:+on+Windows+and+Linux+the+window+moves,+resizes,+fills+the+screen+and+closes+as+before,+it+looks+right+in+every+theme+and+style,+and+the+launcher%27s+tests+pass.&why=The+system%27s+title+bar+and+border+sit+around+every+theme+and+style+and+match+none+of+them.+Without+them+the+art+goes+to+the+window%27s+edge.), pick **Other** under "Kind" and submit.
+
 ## Already posted
 
 - **Roman Crimson**: [issue #10971](https://github.com/Forever-Engine/NVForever/issues/10971), [pull request #10978](https://github.com/Forever-Engine/NVForever/pull/10978)
@@ -61,6 +65,10 @@ Screenshots and films from the test runs on this fork (Linux).
 |---|---|---|
 | Roman Crimson | ![Settings in Roman Crimson](real/roman-mojave-settings.png) | ![Settings in Roman Crimson over a light theme](real/roman-light-settings.png) |
 | Frontier Tan | ![Settings in Frontier Tan](real/frontier-mojave-settings.png) | ![Settings in Frontier Tan over a light theme](real/frontier-light-settings.png) |
+
+![The window without the system's border, in every style](real/window-styles.png)
+
+![The window without the system's border, in the base themes](real/window-themes.png)
 
 ![Hover effects without a style](real/hover-real-plain-mojave.gif)
 
